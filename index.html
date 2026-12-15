@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>เว็บทำ J-Pop Tier List</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800;900&family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Noto+Sans+JP:wght@700;800;900&family=Noto+Sans+Thai:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-page: #ffffff;
@@ -13,11 +13,12 @@
       --text-sub: #475569;
       --primary: #ea580c;
       --border-soft: #fed7aa;
+      --font-ui: 'M PLUS Rounded 1c', 'Noto Sans Thai', 'Noto Sans JP', sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Noto Sans Thai', 'Noto Sans JP', sans-serif;
+      font-family: var(--font-ui);
       background: var(--bg-page);
       color: var(--text-main);
       padding-bottom: 190px;
@@ -46,19 +47,20 @@
     .site-header { margin-bottom: 20px; }
     .site-header h1 {
       font-size: 1.85rem;
-      font-weight: 800;
+      font-weight: 900;
       color: #0b132b;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.3px;
       margin-bottom: 4px;
     }
     .site-header p {
       font-size: 0.92rem;
+      font-weight: 700;
       color: var(--text-sub);
     }
 
     .section-heading {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 900;
       margin-bottom: 12px;
       color: #0f172a;
     }
@@ -123,10 +125,10 @@
       border: 2px solid #e2e8f0;
       background: #ffffff;
       color: #0f172a;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 0.88rem;
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--font-ui);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
 
@@ -160,9 +162,9 @@
       border-radius: 999px;
       padding: 7px 12px;
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--font-ui);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
       white-space: nowrap;
     }
@@ -183,7 +185,8 @@
       border: 1px solid #cbd5e1;
       background: #ffffff;
       font-size: 0.84rem;
-      font-family: inherit;
+      font-weight: 700;
+      font-family: var(--font-ui);
       width: 170px;
       max-width: 100%;
     }
@@ -191,10 +194,10 @@
       padding: 8px 13px;
       border-radius: 999px;
       border: none;
-      font-weight: 700;
+      font-weight: 900;
       font-size: 0.83rem;
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--font-ui);
       white-space: nowrap;
     }
     .btn-save { background: var(--primary); color: #fff; }
@@ -217,10 +220,10 @@
       padding: 2px 4px 10px;
       font-weight: 900;
       color: #0f172a;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
     }
     .capture-title small {
-      font-weight: 700;
+      font-weight: 800;
       color: #475569;
       font-size: 0.78rem;
     }
@@ -228,26 +231,24 @@
     .tier-card-row {
       display: flex;
       flex-direction: row;
-      align-items: stretch;
+      align-items: center;
       background: #ffffff;
-      border-radius: 16px;
-      padding: 10px;
+      border-radius: 18px;
+      padding: 12px;
       margin-bottom: 10px;
-      min-height: 112px;
+      min-height: 124px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      border: 1.5px solid rgba(15, 23, 42, 0.08);
     }
     .tier-card-row:last-child { margin-bottom: 0; }
 
     .cat-badge-wrap {
-      width: 78px;
-      min-width: 78px;
+      width: 82px;
+      min-width: 82px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-right: 10px;
-      border-right: 1px solid #f1f5f9;
-      padding-right: 6px;
+      margin-right: 12px;
     }
 
     .tier-dropzone {
@@ -257,20 +258,20 @@
       flex-wrap: wrap;
       gap: 8px;
       align-content: flex-start;
-      min-height: 90px;
+      min-height: 100px;
       padding: 2px;
-      border-radius: 10px;
+      border-radius: 12px;
     }
     .tier-dropzone.drag-over {
       background: #f1f5f9;
       outline: 2px dashed #64748b;
     }
 
-    /* การ์ดเพลง: ปกสี่เหลี่ยม + แถบชื่อติดกันเป๊ะ ขนาดเท่ากันทุกการ์ด */
+    /* การ์ดเพลง: ปกสี่เหลี่ยม + แถบชื่อติดกันสนิทไม่มีช่องว่าง ฟอนต์อยู่กึ่งกลางเป๊ะ */
     .song-tile {
-      width: 86px;
+      width: 92px;
       background: #1e3a8a;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
@@ -296,6 +297,7 @@
       aspect-ratio: 1 / 1;
       background: #e2e8f0;
       flex-shrink: 0;
+      display: block;
     }
     .song-cover-wrap img {
       width: 100%;
@@ -325,18 +327,20 @@
     }
 
     .song-tile .title-box {
-      padding: 4px 4px;
-      font-size: 0.66rem;
-      font-weight: 800;
-      line-height: 1.15;
+      padding: 5px 4px;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      line-height: 1.18;
       color: #ffffff;
       background: #1e3a8a;
       text-align: center;
-      height: 34px;
+      min-height: 38px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -350,7 +354,7 @@
     }
     .pool-header {
       font-size: 0.92rem;
-      font-weight: 800;
+      font-weight: 900;
       color: #0f172a;
       margin-bottom: 10px;
       display: flex;
@@ -405,7 +409,7 @@
       background: transparent;
       color: #0f172a;
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
     .dock-top {
@@ -432,7 +436,6 @@
       color: #0f172a;
       font-size: 0.68rem;
       font-weight: 900;
-      font-style: italic;
       padding: 3px 4px;
       text-align: center;
       white-space: nowrap;
@@ -450,6 +453,7 @@
     }
     .dock-album {
       font-size: 0.8rem;
+      font-weight: 700;
       color: #475569;
       margin-bottom: 8px;
       white-space: nowrap;
@@ -471,20 +475,21 @@
       border: none;
       background: #231208;
       color: #ffffff;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 0.86rem;
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--font-ui);
     }
     .dock-apple-link {
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #334155;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
     .dock-status {
       font-size: 0.74rem;
+      font-weight: 700;
       color: #64748b;
       margin-top: 5px;
     }
@@ -518,9 +523,9 @@
       background: #f8fafc;
       color: #334155;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--font-ui);
     }
 
     .export-modal-bg {
@@ -562,6 +567,7 @@
     }
     .export-tip {
       font-size: 0.82rem;
+      font-weight: 700;
       color: #475569;
       background: #f8fafc;
       padding: 10px 12px;
@@ -581,10 +587,10 @@
       border: none;
       background: #16a34a;
       color: #ffffff;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 0.9rem;
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--font-ui);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -598,18 +604,18 @@
       .tier-card-row { padding: 8px 6px; gap: 0; }
       .site-header h1 { font-size: 1.5rem; }
       .group-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .cat-badge-wrap { width: 52px; min-width: 52px; margin-right: 6px; padding-right: 4px; }
-      .tier-dropzone { gap: 4px; }
+      .cat-badge-wrap { width: 54px; min-width: 54px; margin-right: 6px; }
+      .tier-dropzone { gap: 5px; }
       .tier-dropzone .song-tile {
-        width: calc((100% - 12px) / 4);
+        width: calc((100% - 15px) / 4);
         flex-shrink: 0;
-        border-radius: 6px;
+        border-radius: 8px;
       }
       .pool-scroll-row .song-tile {
-        width: 72px;
-        border-radius: 6px;
+        width: 76px;
+        border-radius: 8px;
       }
-      .song-tile .title-box { font-size: 0.56rem; height: 28px; padding: 2px; line-height: 1.1; }
+      .song-tile .title-box { font-size: 0.58rem; min-height: 32px; padding: 3px 2px; line-height: 1.14; }
       .mini-play-btn { width: 18px; height: 18px; font-size: 0.56rem; right: 2px; bottom: 2px; }
       .search-mini { width: 100%; flex: 1 1 100%; }
       .dock-title { font-size: 0.98rem; }
@@ -740,6 +746,7 @@
 
 <script>
   const SITE_BASE = "https://watanabefxx-bit.github.io/jpop-tierlistsong/";
+  const CANVAS_FONT = "'M PLUS Rounded 1c', 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
 
   const GROUPS = [
     {
@@ -770,7 +777,7 @@
       fontSize: "1.28rem",
       workspaceBg: "#fce7f3",
       exportBg: "#fbcfe8",
-      exportTitleColor: "#831843",
+      exportTitleColor: "#111827",
       accent: "#db2777",
       iconType: "pet"
     },
@@ -840,12 +847,11 @@
     }
   ];
 
-  // แคชสีที่ดึงจากปกเพลงของแต่ละเพลง
   const coverPaletteCache = new Map();
 
   function pickContrastText(r, g, b) {
     const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return lum > 0.56 ? "#0f172a" : "#ffffff";
+    return lum > 0.58 ? "#0f172a" : "#ffffff";
   }
 
   function extractColorFromImg(imgEl, fallbackBg, fallbackText) {
@@ -854,82 +860,101 @@
         return { bg: fallbackBg, text: fallbackText };
       }
       const c = document.createElement("canvas");
-      c.width = 24;
-      c.height = 24;
+      c.width = 28;
+      c.height = 28;
       const ctx = c.getContext("2d");
-      ctx.drawImage(imgEl, 0, 0, 24, 24);
-      const data = ctx.getImageData(0, 0, 24, 24).data;
+      ctx.drawImage(imgEl, 0, 0, 28, 28);
+      const data = ctx.getImageData(0, 0, 28, 28).data;
 
-      let best = { r: 30, g: 58, b: 138, score: -1 };
+      let sumR = 0, sumG = 0, sumB = 0, count = 0;
+      let best = { r: 0, g: 0, b: 0, score: -1 };
+
       for (let i = 0; i < data.length; i += 4) {
         const r = data[i];
         const g = data[i + 1];
         const b = data[i + 2];
         const a = data[i + 3];
         if (a < 180) continue;
+
+        sumR += r;
+        sumG += g;
+        sumB += b;
+        count++;
+
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
         const sat = max - min;
-        // เลือกสีที่มีความสดหรือคาแรคเตอร์เด่น ไม่จืดสนิทเกินไป
-        const score = sat * 1.4 + (max > 45 && max < 245 ? 25 : 0);
+        const score = sat * 1.6 + (max > 35 && max < 245 ? 20 : 0);
         if (score > best.score) {
           best = { r, g, b, score };
         }
       }
 
-      const bg = `rgb(${best.r}, ${best.g}, ${best.b})`;
-      const text = pickContrastText(best.r, best.g, best.b);
-      return { bg, text };
+      if (!count) return { bg: fallbackBg, text: fallbackText };
+
+      const avgR = Math.round(sumR / count);
+      const avgG = Math.round(sumG / count);
+      const avgB = Math.round(sumB / count);
+
+      // ผสมสีเด่นกับโทนเฉลี่ยของปกเพื่อให้เข้ากับปกเพลงเหมือนตัวอย่าง
+      const r = Math.round(best.r * 0.65 + avgR * 0.35);
+      const g = Math.round(best.g * 0.65 + avgG * 0.35);
+      const b = Math.round(best.b * 0.65 + avgB * 0.35);
+
+      return {
+        bg: `rgb(${r}, ${g}, ${b})`,
+        text: pickContrastText(r, g, b)
+      };
     } catch (_) {
       return { bg: fallbackBg, text: fallbackText };
     }
   }
 
-  function wrapTitleLines(text, maxCharsPerLine = 11, maxLines = 2) {
-    const clean = String(text || "").trim();
-    if (!clean) return [""];
+  // แบ่งบรรทัดชื่อเพลงให้ไม่ขาดและพอดีกับความกว้างการ์ด
+  function splitTitleSmart(text, maxPerLine = 11, maxLines = 3) {
+    const raw = String(text || "").trim().replace(/\s+/g, " ");
+    if (!raw) return [""];
 
-    const words = clean.split(/\s+/);
+    const tokens = raw.includes(" ")
+      ? raw.split(" ")
+      : Array.from(raw);
+
     const lines = [];
-    let current = "";
+    let line = "";
 
-    for (const w of words) {
-      if (w.length > maxCharsPerLine) {
-        if (current) {
-          lines.push(current);
-          current = "";
-          if (lines.length >= maxLines) break;
-        }
-        for (let i = 0; i < w.length && lines.length < maxLines; i += maxCharsPerLine) {
-          lines.push(w.slice(i, i + maxCharsPerLine));
-        }
-        if (lines.length >= maxLines) break;
-        continue;
-      }
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      const sep = raw.includes(" ") && line ? " " : "";
+      const candidate = line + sep + tok;
 
-      const next = current ? `${current} ${w}` : w;
-      if (next.length <= maxCharsPerLine) {
-        current = next;
+      if (Array.from(candidate).length <= maxPerLine) {
+        line = candidate;
       } else {
-        lines.push(current);
-        current = w;
+        if (line) lines.push(line);
         if (lines.length >= maxLines) break;
+
+        if (Array.from(tok).length > maxPerLine) {
+          const chars = Array.from(tok);
+          for (let j = 0; j < chars.length && lines.length < maxLines; j += maxPerLine) {
+            const chunk = chars.slice(j, j + maxPerLine).join("");
+            if (j + maxPerLine < chars.length && lines.length < maxLines) {
+              lines.push(chunk);
+              line = "";
+            } else {
+              line = chunk;
+            }
+          }
+        } else {
+          line = tok;
+        }
       }
     }
 
-    if (current && lines.length < maxLines) {
-      lines.push(current);
+    if (line && lines.length < maxLines) {
+      lines.push(line);
     }
 
-    if (lines.length === maxLines) {
-      const joined = words.join(" ");
-      if (joined.length > lines.join(" ").length) {
-        let last = lines[maxLines - 1];
-        lines[maxLines - 1] = last.length >= 2 ? last.slice(0, -1) + "…" : last + "…";
-      }
-    }
-
-    return lines;
+    return lines.slice(0, maxLines);
   }
 
   function makeCoverSVG(title, subtitle, c1, c2, textCol) {
@@ -944,9 +969,9 @@
       </defs>
       <rect width="260" height="260" rx="20" fill="url(#bg)"/>
       <circle cx="130" cy="102" r="46" fill="rgba(255,255,255,0.22)"/>
-      <text x="130" y="116" text-anchor="middle" fill="${textCol}" font-size="38" font-weight="900" font-family="Noto Sans JP, Noto Sans Thai, sans-serif">♪</text>
-      <text x="130" y="182" text-anchor="middle" fill="${textCol}" font-size="20" font-weight="800" font-family="Noto Sans JP, Noto Sans Thai, sans-serif">${t}</text>
-      <text x="130" y="208" text-anchor="middle" fill="${textCol}" opacity="0.82" font-size="12" font-weight="600" font-family="Noto Sans JP, Noto Sans Thai, sans-serif">${s}</text>
+      <text x="130" y="116" text-anchor="middle" fill="${textCol}" font-size="38" font-weight="900" font-family="${CANVAS_FONT}">♪</text>
+      <text x="130" y="182" text-anchor="middle" fill="${textCol}" font-size="20" font-weight="800" font-family="${CANVAS_FONT}">${t}</text>
+      <text x="130" y="208" text-anchor="middle" fill="${textCol}" opacity="0.82" font-size="12" font-weight="600" font-family="${CANVAS_FONT}">${s}</text>
     </svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
@@ -960,11 +985,11 @@
       D: { main: "#e0f2fe", soft: "#ffffff", text: "#334155", stroke: "#7dd3fc" }
     },
     pet: {
-      S: { main: "#db2777", soft: "#fce7f3", text: "#ffffff", stroke: "#9d174d" },
+      S: { main: "#db2777", soft: "#fce7f3", text: "#ffffff", stroke: "#be185d" },
       A: { main: "#f472b6", soft: "#fdf2f8", text: "#ffffff", stroke: "#db2777" },
-      B: { main: "#ec4899", soft: "#fdf2f8", text: "#ffffff", stroke: "#9d174d" },
-      C: { main: "#f9a8d4", soft: "#fff5fa", text: "#831843", stroke: "#be185d" },
-      D: { main: "#f472b6", soft: "#ffffff", text: "#ffffff", stroke: "#9d174d" }
+      B: { main: "#ec4899", soft: "#fdf2f8", text: "#ffffff", stroke: "#be185d" },
+      C: { main: "#f472b6", soft: "#fff5fa", text: "#ffffff", stroke: "#be185d" },
+      D: { main: "#db2777", soft: "#fce7f3", text: "#ffffff", stroke: "#be185d" }
     },
     heart: {
       S: { main: "#111827", soft: "#f3f4f6", text: "#ffffff", stroke: "#111827" },
@@ -1002,7 +1027,7 @@
         <ellipse cx="22" cy="36" rx="11" ry="19" transform="rotate(16 22 36)" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6"/>
         <ellipse cx="82" cy="36" rx="11" ry="19" transform="rotate(-16 82 36)" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6"/>
         <ellipse cx="52" cy="50" rx="31" ry="26" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.6"/>
-        <text x="52" y="59" text-anchor="middle" fill="${c.text}" font-size="24" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+        <text x="52" y="59" text-anchor="middle" fill="${c.text}" font-size="24" font-weight="900" font-family="${CANVAS_FONT}">${tier}</text>
       </svg>
     `;
   }
@@ -1017,7 +1042,7 @@
         <line x1="82" y1="49" x2="98" y2="46" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
         <line x1="82" y1="55" x2="98" y2="56" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
         <ellipse cx="52" cy="52" rx="31" ry="25" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.6"/>
-        <text x="52" y="60" text-anchor="middle" fill="${c.text}" font-size="24" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+        <text x="52" y="60" text-anchor="middle" fill="${c.text}" font-size="24" font-weight="900" font-family="${CANVAS_FONT}">${tier}</text>
       </svg>
     `;
   }
@@ -1035,7 +1060,7 @@
           <polygon points="50,31 57,33 50,35" fill="${c.main}"/>
           <rect x="36" y="42" width="28" height="6" rx="3" fill="${c.main}"/>
           <circle cx="50" cy="63" r="21" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
-          <text x="50" y="70" text-anchor="middle" fill="${c.text}" font-size="22" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+          <text x="50" y="70" text-anchor="middle" fill="${c.text}" font-size="22" font-weight="900" font-family="${CANVAS_FONT}">${tier}</text>
         </svg>
       `;
     }
@@ -1047,7 +1072,7 @@
         <svg width="${size}" height="${h}" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 78 C50 78 12 52 12 27 C12 15 22 8 33 8 C41 8 47 13 50 19 C53 13 59 8 67 8 C78 8 88 15 88 27 C88 52 50 78 50 78 Z"
                 fill="${c.main}" stroke="${c.stroke}" stroke-width="3.5" stroke-linejoin="round"/>
-          <text x="50" y="47" text-anchor="middle" fill="${c.text}" font-size="25" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+          <text x="50" y="47" text-anchor="middle" fill="${c.text}" font-size="25" font-weight="900" font-family="${CANVAS_FONT}">${tier}</text>
         </svg>
       `;
     }
@@ -1058,7 +1083,7 @@
                    fill="${c.main}" stroke="${c.stroke}" stroke-width="3" stroke-linejoin="round"/>
           <rect x="14" y="64" width="72" height="10" rx="5" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.5"/>
           <circle cx="50" cy="11" r="4.5" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2"/>
-          <text x="50" y="57" text-anchor="middle" fill="${c.text}" font-size="22" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+          <text x="50" y="57" text-anchor="middle" fill="${c.text}" font-size="22" font-weight="900" font-family="${CANVAS_FONT}">${tier}</text>
         </svg>
       `;
     }
@@ -1068,7 +1093,7 @@
           <polygon points="24,24 34,8 58,8 68,24" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.8" stroke-linejoin="round"/>
           <rect x="22" y="24" width="48" height="54" rx="7" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.8"/>
           <rect x="26" y="34" width="40" height="32" rx="4" fill="${c.soft}"/>
-          <text x="46" y="58" text-anchor="middle" fill="${c.stroke}" font-size="22" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+          <text x="46" y="58" text-anchor="middle" fill="${c.stroke}" font-size="22" font-weight="900" font-family="${CANVAS_FONT}">${tier}</text>
         </svg>
       `;
     }
@@ -1080,7 +1105,7 @@
         <circle cx="34" cy="65" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
         <circle cx="24" cy="35" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
         <circle cx="50" cy="44" r="19" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.8"/>
-        <text x="50" y="52" text-anchor="middle" fill="${c.stroke}" font-size="21" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+        <text x="50" y="52" text-anchor="middle" fill="${c.stroke}" font-size="21" font-weight="900" font-family="${CANVAS_FONT}">${tier}</text>
       </svg>
     `;
   }
@@ -1486,8 +1511,8 @@
       const defaultText = (zone !== "POOL" && pal[zone]) ? pal[zone].text : "#ffffff";
       const cachedCol = coverPaletteCache.get(song.cover);
 
-      const lines = wrapTitleLines(song.trackName, 12, 2);
-      const titleHtml = lines.map(l => `<div>${l}</div>`).join("");
+      const lines = splitTitleSmart(song.trackName, 11, 3);
+      const titleHtml = lines.map(l => `<span>${l}</span>`).join("");
 
       tile.innerHTML = `
         <div class="song-cover-wrap">
@@ -1584,7 +1609,7 @@
   }
 
   async function renderBadgeToCanvasImage(iconType, tier, c) {
-    const svgMarkup = buildBadgeSVG(iconType, tier, c, 92);
+    const svgMarkup = buildBadgeSVG(iconType, tier, c, 96);
     const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
     return await loadImageSafe(svgDataUrl);
   }
@@ -1604,17 +1629,18 @@
     try {
       const tiers = ["S", "A", "B", "C", "D"];
       const pal = TIER_PALETTES[activeGroup.iconType];
-      const canvasW = 960;
-      const padX = 24;
-      const badgeW = 98;
+      const canvasW = 980;
+      const padX = 22;
+      const badgeW = 96;
       const gapX = 16;
       const zoneStartX = padX + 14 + badgeW + gapX;
       const zoneW = canvasW - zoneStartX - padX - 14;
-      const cardW = 86;
-      const coverH = 86;
-      const labelH = 34;
+
+      const cardW = 104;
+      const coverH = 104;
+      const labelH = 44;
       const cardH = coverH + labelH;
-      const cardGap = 8;
+      const cardGap = 10;
       const cols = Math.max(1, Math.floor((zoneW + cardGap) / (cardW + cardGap)));
 
       const badgeImgs = {};
@@ -1633,12 +1659,12 @@
         });
         tierItems[t] = list;
         const rowsCount = Math.max(1, Math.ceil(list.length / cols));
-        const rowBoxH = Math.max(132, rowsCount * (cardH + cardGap) + 18);
+        const rowBoxH = Math.max(146, rowsCount * (cardH + cardGap) + 18);
         tierItems[t + "_h"] = rowBoxH;
-        totalRowsHeight += rowBoxH + 12;
+        totalRowsHeight += rowBoxH + 14;
       });
 
-      const headerH = 68;
+      const headerH = 72;
       const canvasH = headerH + totalRowsHeight + 24;
 
       const canvas = document.createElement("canvas");
@@ -1647,12 +1673,14 @@
       const ctx = canvas.getContext("2d");
       ctx.scale(2, 2);
 
-      ctx.fillStyle = activeGroup.exportBg || activeGroup.workspaceBg || "#fff3e8";
+      // พื้นหลังแยกสีตามธีมของแต่ละวง
+      ctx.fillStyle = activeGroup.exportBg || activeGroup.workspaceBg || "#fbcfe8";
       ctx.fillRect(0, 0, canvasW, canvasH);
 
+      // หัวกระดาน
       ctx.fillStyle = activeGroup.exportTitleColor || "#0f172a";
-      ctx.font = "900 24px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
-      ctx.fillText(`${activeGroup.displayName} Tier List`, padX + 4, 42);
+      ctx.font = `900 26px ${CANVAS_FONT}`;
+      ctx.fillText(`${activeGroup.displayName} Tier List`, padX + 2, 45);
 
       let curY = headerH;
 
@@ -1661,27 +1689,20 @@
         const rowBoxH = tierItems[t + "_h"];
         const c = pal[t];
 
+        // กล่องแถวสีขาวขอบมนแบบรูปตัวอย่าง
         ctx.fillStyle = "#ffffff";
-        drawRoundedRect(ctx, padX, curY, canvasW - padX * 2, rowBoxH, 18);
+        drawRoundedRect(ctx, padX, curY, canvasW - padX * 2, rowBoxH, 20);
         ctx.fill();
-        ctx.strokeStyle = c.stroke || "rgba(15, 23, 42, 0.12)";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = c.stroke || "rgba(15, 23, 42, 0.14)";
+        ctx.lineWidth = 2;
         ctx.stroke();
 
+        // วาดไอคอนประจำระดับของวงนั้นๆ
         const bImg = badgeImgs[t];
         if (bImg) {
-          const drawW = 86;
-          const drawH = 76;
+          const drawW = 88;
+          const drawH = 78;
           ctx.drawImage(bImg, padX + 16, curY + (rowBoxH - drawH) / 2, drawW, drawH);
-        } else {
-          ctx.fillStyle = c.main;
-          drawRoundedRect(ctx, padX + 16, curY + (rowBoxH - 68) / 2, 82, 68, 14);
-          ctx.fill();
-          ctx.fillStyle = c.text;
-          ctx.font = "900 28px 'Noto Sans Thai', sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(t, padX + 57, curY + rowBoxH / 2 + 10);
-          ctx.textAlign = "left";
         }
 
         for (let idx = 0; idx < list.length; idx++) {
@@ -1692,26 +1713,21 @@
           const y = curY + 12 + rowIdx * (cardH + cardGap);
 
           const imgObj = await loadImageSafe(song.cover);
-          let songColor = { bg: c.main, text: c.text };
+          let songColor = coverPaletteCache.get(song.cover) || { bg: c.main, text: c.text };
 
           if (imgObj) {
-            const tempImg = document.createElement("img");
-            tempImg.src = imgObj.src;
-            const extracted = extractColorFromImg(imgObj, c.main, c.text);
-            coverPaletteCache.set(song.cover, extracted);
-            songColor = extracted;
-          } else if (coverPaletteCache.has(song.cover)) {
-            songColor = coverPaletteCache.get(song.cover);
+            songColor = extractColorFromImg(imgObj, c.main, c.text);
+            coverPaletteCache.set(song.cover, songColor);
           }
 
-          // วาดการ์ดเพลงติดกันเป็นก้อนเดียว (ปกสี่เหลี่ยม + แถบชื่อด้านล่างสีตามปกเพลง)
+          // วาดกล่องการ์ดรวม (ปก + ชื่อเพลงต่อกันสนิทไม่มีช่องว่าง)
           ctx.fillStyle = songColor.bg;
-          drawRoundedRect(ctx, x, y, cardW, cardH, 8);
+          drawRoundedRect(ctx, x, y, cardW, cardH, 10);
           ctx.fill();
 
           if (imgObj) {
             ctx.save();
-            drawRoundedRect(ctx, x, y, cardW, coverH, 8);
+            drawRoundedRect(ctx, x, y, cardW, coverH, 10);
             ctx.clip();
             ctx.drawImage(imgObj, x, y, cardW, coverH);
             ctx.restore();
@@ -1719,30 +1735,33 @@
             ctx.fillStyle = "#e2e8f0";
             ctx.fillRect(x, y, cardW, coverH);
             ctx.fillStyle = songColor.bg;
-            ctx.font = "900 22px 'Noto Sans JP', sans-serif";
+            ctx.font = `900 24px ${CANVAS_FONT}`;
             ctx.textAlign = "center";
             ctx.fillText("♪", x + cardW / 2, y + coverH / 2 + 8);
             ctx.textAlign = "left";
           }
 
-          // ข้อความชื่อเพลงตัดขึ้นบรรทัดใหม่เมื่อยาวเกิน ไม่ล้นออก
-          const lines = wrapTitleLines(song.trackName, 12, 2);
+          // วาดข้อความชื่อเพลงตรงกลางแถบด้านล่าง ตัดบรรทัดพอดีไม่ขาด
+          const lines = splitTitleSmart(song.trackName, 12, 3);
+          const fontSize = lines.length >= 3 ? 9.5 : 10.5;
+          const lineStep = fontSize + 2.2;
+          const textCenterY = y + coverH + labelH / 2;
+          const firstLineY = textCenterY - ((lines.length - 1) * lineStep) / 2;
+
           ctx.fillStyle = songColor.text;
-          ctx.font = "800 9.5px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
+          ctx.font = `900 ${fontSize}px ${CANVAS_FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
 
-          if (lines.length === 1) {
-            ctx.fillText(lines[0], x + cardW / 2, y + coverH + labelH / 2 + 1);
-          } else {
-            ctx.fillText(lines[0], x + cardW / 2, y + coverH + 10);
-            ctx.fillText(lines[1], x + cardW / 2, y + coverH + 22);
-          }
+          lines.forEach((ln, lIdx) => {
+            ctx.fillText(ln, x + cardW / 2, firstLineY + lIdx * lineStep);
+          });
+
           ctx.textAlign = "left";
           ctx.textBaseline = "alphabetic";
         }
 
-        curY += rowBoxH + 12;
+        curY += rowBoxH + 14;
       }
 
       const dataUrl = canvas.toDataURL("image/png");
