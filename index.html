@@ -541,7 +541,7 @@
     .export-modal-box {
       background: #ffffff;
       border-radius: 22px;
-      max-width: 720px;
+      max-width: 960px;
       width: 100%;
       padding: 18px;
       box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
@@ -852,7 +852,6 @@
     return lum > 0.58 ? "#0f172a" : "#ffffff";
   }
 
-  // ดึงสีจากแถบล่างของปกเพลงให้กลมกลืนและเนียนกับขอบปกที่สุด
   function extractColorFromImg(imgEl, fallbackBg, fallbackText) {
     try {
       if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) {
@@ -864,7 +863,6 @@
       const ctx = c.getContext("2d");
       ctx.drawImage(imgEl, 0, 0, 32, 32);
 
-      // เก็บตัวอย่างจากแถบล่างของปก (y = 22..31) เพื่อให้สีแถบชื่อต่อเนื่องกับด้านล่างของปกจริงๆ
       const bottomData = ctx.getImageData(0, 22, 32, 10).data;
       const allData = ctx.getImageData(0, 0, 32, 32).data;
 
@@ -893,7 +891,6 @@
       let g = bottomAvg ? bottomAvg.g : fullAvg.g;
       let b = bottomAvg ? bottomAvg.b : fullAvg.b;
 
-      // หากขอบล่างของปกสว่างจ้าเกินไป (เช่นปกขาวล้วน) ให้ผสมกับโทนหลักของปกเล็กน้อยไม่ให้กลืนหาย
       const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
       if (lum > 0.92 && fullAvg) {
         r = Math.round(r * 0.45 + fullAvg.r * 0.55);
@@ -975,8 +972,7 @@
     return lines.slice(0, maxLines);
   }
 
-  function fitCanvasTextLines(ctx, text, maxWidth, maxLines = 3) {
-    const sizes = [10.5, 9.2, 8, 7];
+  function fitCanvasTextLines(ctx, text, maxWidth, maxLines = 3, sizes = [8.5, 7.5, 6.5]) {
     for (const sz of sizes) {
       ctx.font = `900 ${sz}px ${CANVAS_FONT}`;
       const lines = wrapTextByWidth(ctx, text, maxWidth, maxLines);
@@ -985,7 +981,8 @@
         return { fontSize: sz, lines };
       }
     }
-    ctx.font = `900 7px ${CANVAS_FONT}`;
+    const minSz = sizes[sizes.length - 1];
+    ctx.font = `900 ${minSz}px ${CANVAS_FONT}`;
     const fallbackLines = wrapTextByWidth(ctx, text, maxWidth, maxLines).map(ln => {
       let s = ln;
       while (s.length > 1 && ctx.measureText(s).width > maxWidth) {
@@ -993,7 +990,7 @@
       }
       return s;
     });
-    return { fontSize: 7, lines: fallbackLines };
+    return { fontSize: minSz, lines: fallbackLines };
   }
 
   function makeCoverSVG(title, subtitle, c1, c2, textCol) {
@@ -1015,7 +1012,6 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
-  // กำหนดโทนไอคอนให้กลมกลืนและไม่เกิดสีขาวแหว่งบนวงเล็กๆ
   const TIER_PALETTES = {
     snowman: {
       S: { main: "#0284c7", soft: "#7dd3fc", text: "#ffffff", stroke: "#0369a1" },
@@ -1681,19 +1677,21 @@
     try {
       const tiers = ["S", "A", "B", "C", "D"];
       const pal = TIER_PALETTES[activeGroup.iconType];
-      const canvasW = 980;
-      const padX = 22;
-      const badgeW = 96;
-      const gapX = 16;
-      const zoneStartX = padX + 14 + badgeW + gapX;
-      const zoneW = canvasW - zoneStartX - padX - 14;
 
-      const cardW = 108;
-      const coverH = 108;
-      const labelH = 48;
+      // จัดเรียงแถวละ 14 เพลงพอดีต่อแถว ภาพกว้างสมดุล ไม่ยืดยาวลงล่าง
+      const cols = 14;
+      const cardW = 86;
+      const coverH = 86;
+      const labelH = 38;
       const cardH = coverH + labelH;
-      const cardGap = 10;
-      const cols = Math.max(1, Math.floor((zoneW + cardGap) / (cardW + cardGap)));
+      const cardGap = 8;
+
+      const padX = 20;
+      const badgeW = 84;
+      const gapX = 14;
+      const zoneW = cols * cardW + (cols - 1) * cardGap;
+      const zoneStartX = padX + 12 + badgeW + gapX;
+      const canvasW = zoneStartX + zoneW + padX + 12;
 
       const badgeImgs = {};
       for (const t of tiers) {
@@ -1711,13 +1709,13 @@
         });
         tierItems[t] = list;
         const rowsCount = Math.max(1, Math.ceil(list.length / cols));
-        const rowBoxH = Math.max(154, rowsCount * (cardH + cardGap) + 18);
+        const rowBoxH = Math.max(136, rowsCount * (cardH + cardGap) + 16);
         tierItems[t + "_h"] = rowBoxH;
-        totalRowsHeight += rowBoxH + 14;
+        totalRowsHeight += rowBoxH + 12;
       });
 
-      const headerH = 72;
-      const canvasH = headerH + totalRowsHeight + 24;
+      const headerH = 68;
+      const canvasH = headerH + totalRowsHeight + 20;
 
       const canvas = document.createElement("canvas");
       canvas.width = canvasW * 2;
@@ -1729,8 +1727,8 @@
       ctx.fillRect(0, 0, canvasW, canvasH);
 
       ctx.fillStyle = activeGroup.exportTitleColor || "#0f172a";
-      ctx.font = `900 26px ${CANVAS_FONT}`;
-      ctx.fillText(`${activeGroup.displayName} Tier List`, padX + 2, 45);
+      ctx.font = `900 24px ${CANVAS_FONT}`;
+      ctx.fillText(`${activeGroup.displayName} Tier List`, padX + 2, 42);
 
       let curY = headerH;
 
@@ -1740,7 +1738,7 @@
         const c = pal[t];
 
         ctx.fillStyle = "#ffffff";
-        drawRoundedRect(ctx, padX, curY, canvasW - padX * 2, rowBoxH, 20);
+        drawRoundedRect(ctx, padX, curY, canvasW - padX * 2, rowBoxH, 18);
         ctx.fill();
         ctx.strokeStyle = c.stroke || "rgba(15, 23, 42, 0.14)";
         ctx.lineWidth = 2;
@@ -1748,9 +1746,9 @@
 
         const bImg = badgeImgs[t];
         if (bImg) {
-          const drawW = 88;
-          const drawH = 78;
-          ctx.drawImage(bImg, padX + 16, curY + (rowBoxH - drawH) / 2, drawW, drawH);
+          const drawW = 76;
+          const drawH = 68;
+          ctx.drawImage(bImg, padX + 14, curY + (rowBoxH - drawH) / 2, drawW, drawH);
         }
 
         for (let idx = 0; idx < list.length; idx++) {
@@ -1758,7 +1756,7 @@
           const colIdx = idx % cols;
           const rowIdx = Math.floor(idx / cols);
           const x = zoneStartX + colIdx * (cardW + cardGap);
-          const y = curY + 12 + rowIdx * (cardH + cardGap);
+          const y = curY + 10 + rowIdx * (cardH + cardGap);
 
           const imgObj = await loadImageSafe(song.cover);
           let songColor = coverPaletteCache.get(song.cover) || { bg: c.main, text: c.text };
@@ -1769,7 +1767,7 @@
           }
 
           ctx.save();
-          drawRoundedRect(ctx, x, y, cardW, cardH, 10);
+          drawRoundedRect(ctx, x, y, cardW, cardH, 8);
           ctx.clip();
 
           ctx.fillStyle = songColor.bg;
@@ -1781,14 +1779,14 @@
             ctx.fillStyle = "#e2e8f0";
             ctx.fillRect(x, y, cardW, coverH);
             ctx.fillStyle = songColor.bg;
-            ctx.font = `900 24px ${CANVAS_FONT}`;
+            ctx.font = `900 20px ${CANVAS_FONT}`;
             ctx.textAlign = "center";
-            ctx.fillText("♪", x + cardW / 2, y + coverH / 2 + 8);
+            ctx.fillText("♪", x + cardW / 2, y + coverH / 2 + 7);
             ctx.textAlign = "left";
           }
 
-          const { fontSize, lines } = fitCanvasTextLines(ctx, song.trackName, cardW - 10, 3);
-          const lineStep = fontSize + 2;
+          const { fontSize, lines } = fitCanvasTextLines(ctx, song.trackName, cardW - 8, 3, [8.5, 7.2, 6.2]);
+          const lineStep = fontSize + 1.8;
           const textCenterY = y + coverH + labelH / 2;
           const firstLineY = textCenterY - ((lines.length - 1) * lineStep) / 2;
 
@@ -1804,7 +1802,7 @@
           ctx.restore();
         }
 
-        curY += rowBoxH + 14;
+        curY += rowBoxH + 12;
       }
 
       const dataUrl = canvas.toDataURL("image/png");
