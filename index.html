@@ -455,7 +455,7 @@
       <div id="capture-box">
         <div class="capture-title">
           <span id="current-group-banner">Snow Man</span>
-          <small>J-Pop Tier List</small>
+          <small id="load-status-label">กำลังดึงรายชื่อเพลงจากสโตร์ญี่ปุ่น...</small>
         </div>
 
         <div class="tier-card-row">
@@ -514,14 +514,14 @@
 <audio id="quick-audio"></audio>
 
 <script>
-  const SITE_BASE = "https://watanabefxx-bit.github.io/jpop-tierlist/";
+  const SITE_BASE = "https://watanabefxx-bit.github.io/jpop-tierlistsong/";
 
   const GROUPS = [
     {
       id: "snowman",
       coverFile: "snowman.jpg",
-      searchTerms: ["Snow Man", "Snow Man アルバム", "スノーマン"],
-      artistMatch: ["snow man"],
+      searchTerms: ["Snow Man", "Snow Man アルバム", "Snow Mania", "Snow Labo", "i DO ME", "RAYS"],
+      artistKeywords: ["snow man", "スノーマン"],
       titleSongs: ["d.d.", "kissin' my lips", "stories", "grandeur", "hello hello", "secret touch", "ブラザービート", "オレンジkiss", "タペストリー", "w", "dangerholic", "love trigger", "we'll go together", "breakout", "君は僕のもの"],
       displayName: "Snow Man",
       bg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)",
@@ -534,8 +534,8 @@
     {
       id: "naniwa",
       coverFile: "naniwa.jpg",
-      searchTerms: ["なにわ男子", "なにわ男子 アルバム", "Naniwa Danshi"],
-      artistMatch: ["なにわ男子", "naniwa danshi"],
+      searchTerms: ["なにわ男子", "なにわ男子 アルバム", "Naniwa Danshi", "1st Love", "POPMALL", "+Alpha"],
+      artistKeywords: ["なにわ男子", "naniwa danshi"],
       titleSongs: ["初心love", "the answer", "サチアレ", "ハッピーサプライズ", "special kiss", "make up day", "missing", "コイスルヒカリ"],
       displayName: "なにわ男子",
       bg: "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)",
@@ -548,8 +548,8 @@
     {
       id: "sixtones",
       coverFile: "sixtones.jpg",
-      searchTerms: ["SixTONES", "SixTONES アルバム"],
-      artistMatch: ["sixtones"],
+      searchTerms: ["SixTONES", "SixTONES アルバム", "1ST", "CITY", "THE VIBES", "GOLD"],
+      artistKeywords: ["sixtones"],
       titleSongs: ["imitation rain", "navigator", "new era", "僕が僕じゃないみたいだ", "マスカラ", "共鳴", "good luck!", "ふたり", "わたし", "こっから", "creak", "音色"],
       displayName: "SixTONES",
       bg: "linear-gradient(135deg, #18181b 0%, #3f3f46 100%)",
@@ -562,8 +562,8 @@
     {
       id: "kp",
       coverFile: "kp.jpg",
-      searchTerms: ["King & Prince", "King & Prince アルバム"],
-      artistMatch: ["king & prince", "king and prince"],
+      searchTerms: ["King & Prince", "King & Prince アルバム", "Re:Sense", "Made in", "Re:ERA"],
+      artistKeywords: ["king & prince", "king and prince"],
       titleSongs: ["シンデレラガール", "memorial", "君を待ってる", "koi-wazurai", "mazy night", "i promise", "magic touch", "beating hearts", "ichiban", "ツキヨミ", "彩り", "life goes on", "we are young", "なにもの", "halfmoon"],
       displayName: "King & Prince",
       bg: "linear-gradient(135deg, #fef9c3 0%, #fde047 100%)",
@@ -576,8 +576,8 @@
     {
       id: "milk",
       coverFile: "milk.jpg",
-      searchTerms: ["M!LK", "M!LK アルバム"],
-      artistMatch: ["m!lk"],
+      searchTerms: ["M!LK", "M!LK アルバム", "Ribbon", "Jewel", "M!X"],
+      artistKeywords: ["m!lk", "milk"],
       titleSongs: ["コーヒーが飲めません", "新学期アラカルト", "ribbon", "桜咲く頃には", "ハピネス", "bonbon chocolat", "ブルーシャワー", "イイじゃん"],
       displayName: "M!LK",
       bg: "linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%)",
@@ -590,8 +590,8 @@
     {
       id: "hsj",
       coverFile: "hsj.jpg",
-      searchTerms: ["Hey! Say! JUMP", "Hey! Say! JUMP アルバム"],
-      artistMatch: ["hey! say! jump", "hey!say!jump"],
+      searchTerms: ["Hey! Say! JUMP", "Hey! Say! JUMP アルバム", "DEAR.", "Fab! -Music speaks-", "FILMUSIC!", "PULL UP!"],
+      artistKeywords: ["hey! say! jump", "hey!say!jump"],
       titleSongs: ["ultra music power", "dreams come true", "your seed", "真夜中のシャドーボーイ", "瞳のスクリーン", "over", "magic power", "ウィークエンダー", "キミアトラクション", "真剣sunshine", "fantastic time", "white love", "マエヲムケ", "ファンファーレ!", "ネガティブファイター", "群青ランナウェイ", "dear my lover", "ウラオモテ", "encore"],
       displayName: "Hey! Say! JUMP",
       bg: "linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%)",
@@ -602,97 +602,6 @@
       iconType: "flower"
     }
   ];
-
-  // รายชื่อเพลงตั้งต้น (ทั้งเพลงในอัลบั้มและไตเติล) เพื่อให้มีเพลงเยอะทันทีแม้ยังไม่เสร็จจาก API
-  const BASE_SONGS = {
-    snowman: [
-      { t: "Crazy F-R-E-S-H Beat", a: "D.D. / Imitation Rain", title: false },
-      { t: "Big Bang Sweet", a: "Grandeur", title: false },
-      { t: "YumYumYum ~SpicyGirl~", a: "HELLO HELLO", title: false },
-      { t: "EVOLUTION", a: "Snow Mania S1", title: false },
-      { t: "Snow Man's Life is Wonderful", a: "Snow Mania S1", title: false },
-      { t: "君の彼氏になりたい。", a: "Snow Mania S1", title: false },
-      { t: "P.M.G.", a: "Snow Mania S1", title: false },
-      { t: "360m", a: "Snow Mania S1", title: false },
-      { t: "JUICY", a: "Snow Labo. S2", title: false },
-      { t: "Toxic Girl", a: "Snow Labo. S2", title: false },
-      { t: "ブラザービート", a: "Snow Labo. S2", title: true },
-      { t: "オレンジkiss", a: "Snow Labo. S2", title: true },
-      { t: "あいことば", a: "i DO ME", title: false },
-      { t: "Bass Bon", a: "i DO ME", title: false },
-      { t: "Vroom Vroom Vroom", a: "i DO ME", title: false },
-      { t: "タペストリー", a: "i DO ME", title: true },
-      { t: "W", a: "i DO ME", title: true },
-      { t: "EMPIRE", a: "RAYS", title: false },
-      { t: "ONE", a: "RAYS", title: false },
-      { t: "LOVE TRIGGER", a: "RAYS", title: true },
-      { t: "We'll go together", a: "RAYS", title: true }
-    ],
-    naniwa: [
-      { t: "NANIWA'n WAY", a: "1st Love", title: false },
-      { t: "ダイヤモンドスマイル", a: "1st Love", title: false },
-      { t: "関西アイニー", a: "1st Love", title: false },
-      { t: "初心LOVE", a: "1st Love", title: true },
-      { t: "POPPIN' HOPPIN' Lovin'", a: "POPMALL", title: false },
-      { t: "LAI-LA-LA", a: "POPMALL", title: false },
-      { t: "ハッピーサプライズ", a: "POPMALL", title: true },
-      { t: "Special Kiss", a: "POPMALL", title: true },
-      { t: "+Alpha", a: "+Alpha", title: false },
-      { t: "恋やけどめ", a: "+Alpha", title: false },
-      { t: "Make Up Day", a: "+Alpha", title: true },
-      { t: "Missing", a: "+Alpha", title: true }
-    ],
-    sixtones: [
-      { t: "Telephone", a: "1ST", title: false },
-      { t: "RAM-PAM-PAM", a: "1ST", title: false },
-      { t: "Imitation Rain", a: "1ST", title: true },
-      { t: "NAVIGATOR", a: "1ST", title: true },
-      { t: "Strawberry Breakfast", a: "CITY", title: false },
-      { t: "NEW ERA", a: "CITY", title: true },
-      { t: "僕が僕じゃないみたいだ", a: "CITY", title: true },
-      { t: "マスカラ", a: "声", title: true },
-      { t: "共鳴", a: "声", title: true },
-      { t: "ABARERO", a: "THE VIBES", title: false },
-      { t: "こっから", a: "THE VIBES", title: true },
-      { t: "GONG", a: "GOLD", title: false },
-      { t: "ここに帰ってきて", a: "GOLD", title: false },
-      { t: "音色", a: "GOLD", title: true }
-    ],
-    kp: [
-      { t: "High On Love!", a: "King & Prince", title: false },
-      { t: "シンデレラガール", a: "King & Prince", title: true },
-      { t: "&LOVE", a: "L&", title: false },
-      { t: "koi-wazurai", a: "L&", title: true },
-      { t: "Mazy Night", a: "Re:Sense", title: true },
-      { t: "Magic Touch", a: "Re:Sense", title: true },
-      { t: "ichiban", a: "Made in", title: true },
-      { t: "ツキヨミ", a: "Made in", title: true },
-      { t: "Life goes on", a: "Made in", title: true },
-      { t: "愛し生きること", a: "ピース", title: false },
-      { t: "なにもの", a: "ピース", title: true },
-      { t: "moooove!!", a: "Re:ERA", title: false },
-      { t: "halfmoon", a: "Re:ERA", title: true }
-    ],
-    milk: [
-      { t: "サラブレッド御曹司", a: "Ribbon", title: false },
-      { t: "Ribbon", a: "Ribbon", title: true },
-      { t: "Kiss Plan", a: "Jewel", title: false },
-      { t: "bonbon chocolat", a: "Jewel", title: true },
-      { t: "シアワセシェア", a: "M!X", title: false },
-      { t: "イイじゃん", a: "M!X", title: true }
-    ],
-    hsj: [
-      { t: "Ultra Music Power", a: "JUMP NO. 1", title: true },
-      { t: "真夜中のシャドーボーイ", a: "JUMP WORLD", title: true },
-      { t: "ウィークエンダー", a: "DEAR.", title: true },
-      { t: "キミアトラクション", a: "DEAR.", title: true },
-      { t: "White Love", a: "SENSE or LOVE", title: true },
-      { t: "ファンファーレ!", a: "Fab! -Music speaks-", title: true },
-      { t: "群青ランナウェイ", a: "FILMUSIC!", title: true },
-      { t: "DEAR MY LOVER", a: "PULL UP!", title: true },
-      { t: "encore", a: "encore", title: true }
-    ]
-  };
 
   function makeCoverSVG(title, subtitle, c1, c2, textCol) {
     const t = String(title).slice(0, 15);
@@ -913,7 +822,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     applyGroupTheme(group);
-    loadSongsForGroup(group);
+    loadSongsFromAppleStore(group);
   }
 
   function renderGroupCards() {
@@ -945,100 +854,113 @@
     });
   }
 
-  function isExactTargetArtist(artistName, group) {
+  function isTargetArtist(artistName, group) {
     const a = String(artistName || "").toLowerCase().trim();
     if (!a) return false;
-    return group.artistMatch.some(m =>
-      a === m || a.startsWith(m + " ") || a.startsWith(m + "(") || a.startsWith(m + "（")
-    );
+    return group.artistKeywords.some(kw => a.includes(kw));
   }
 
-  function detectTitleTrack(trackName, collectionName, group) {
+  function detectTitleTrack(trackName, group) {
     const lowTitle = String(trackName || "").trim().toLowerCase();
-    if (group.titleSongs.some(ts => lowTitle === ts || lowTitle.startsWith(ts + " "))) {
-      return true;
-    }
-    return false;
+    return group.titleSongs.some(ts => lowTitle === ts || lowTitle.startsWith(ts + " "));
   }
 
-  async function loadSongsForGroup(group) {
+  async function loadSongsFromAppleStore(group) {
     document.getElementById("current-group-banner").textContent = group.displayName;
-    const pal = TIER_PALETTES[group.iconType];
-    const fallbackGroupCover = `${SITE_BASE}${group.coverFile}`;
+    const statusEl = document.getElementById("load-status-label");
+    statusEl.textContent = "กำลังดึงอัลบั้มและเพลงจาก Apple Music / iTunes JP...";
 
-    const songMap = new Map();
-    (BASE_SONGS[group.id] || []).forEach((item, idx) => {
-      const key = item.t.trim().toLowerCase();
-      if (!songMap.has(key)) {
-        songMap.set(key, {
-          id: `${group.id}-base-${idx}`,
-          trackName: item.t,
-          collectionName: item.a,
-          isTitle: Boolean(item.title),
-          cover: makeCoverSVG(item.t, item.a, pal.S.main, pal.C.main, "#ffffff"),
-          previewUrl: ""
-        });
-      }
-    });
-
-    songs = Array.from(songMap.values());
+    songs = [];
     placements = {};
-    songs.forEach(s => { placements[s.id] = "POOL"; });
     updateFilterCounts();
     renderBoard();
 
-    // ดึงเพลงในอัลบั้มและไตเติลจาก iTunes Search API สโตร์ญี่ปุ่น (limit=200)
-    try {
-      const collected = [];
-      for (const term of group.searchTerms) {
-        const res = await fetch(
-          `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=200`
-        );
-        if (res.ok) {
-          const json = await res.json();
-          if (Array.isArray(json.results)) collected.push(...json.results);
-        }
+    const songMap = new Map();
+    const albumIds = new Set();
+
+    function addTrackRecord(r) {
+      if (!r || !r.trackName) return;
+      if (/karaoke|instrumental|off vocal|voice|commentary|medley|remix|live|acoustic|ダイジェスト|digest/i.test(r.trackName)) {
+        return;
       }
+      const key = `${r.trackName.trim().toLowerCase()}__${String(r.collectionName || "").trim().toLowerCase()}`;
+      const simpleKey = r.trackName.trim().toLowerCase();
+      if (songMap.has(key) || songMap.has(simpleKey)) return;
 
-      const filtered = collected.filter(r =>
-        r.trackName &&
-        isExactTargetArtist(r.artistName, group) &&
-        !/karaoke|instrumental|off vocal|voice|commentary|medley|remix|live|acoustic/i.test(r.trackName)
-      );
+      const coverUrl = r.artworkUrl100
+        ? r.artworkUrl100.replace("100x100", "300x300")
+        : `${SITE_BASE}${group.coverFile}`;
 
-      filtered.forEach((r, i) => {
-        const key = r.trackName.trim().toLowerCase();
-        const coverUrl = r.artworkUrl100
-          ? r.artworkUrl100.replace("100x100", "300x300")
-          : fallbackGroupCover;
-        const albumName = r.collectionName || group.displayName;
-        const isTitle = detectTitleTrack(r.trackName, albumName, group);
+      songMap.set(simpleKey, {
+        id: `${group.id}-${r.trackId || Math.random().toString(36).slice(2, 8)}`,
+        trackName: r.trackName,
+        collectionName: r.collectionName || "",
+        isTitle: detectTitleTrack(r.trackName, group),
+        cover: coverUrl,
+        previewUrl: r.previewUrl || ""
+      });
+    }
 
-        if (songMap.has(key)) {
-          const existing = songMap.get(key);
-          if (r.artworkUrl100) existing.cover = coverUrl;
-          if (r.previewUrl && !existing.previewUrl) existing.previewUrl = r.previewUrl;
-          if (!existing.collectionName && albumName) existing.collectionName = albumName;
-          if (isTitle) existing.isTitle = true;
-        } else {
-          songMap.set(key, {
-            id: `${group.id}-api-${r.trackId || i}`,
-            trackName: r.trackName,
-            collectionName: albumName,
-            isTitle,
-            cover: coverUrl,
-            previewUrl: r.previewUrl || ""
+    try {
+      // 1. ค้นหาทั้งเพลงและอัลบั้มจากสโตร์ญี่ปุ่น (country=JP)
+      for (const term of group.searchTerms) {
+        const [songRes, albumRes] = await Promise.all([
+          fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=200`),
+          fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=album&limit=100`)
+        ]);
+
+        if (songRes.ok) {
+          const sData = await songRes.json();
+          (sData.results || []).forEach(r => {
+            if (isTargetArtist(r.artistName, group)) {
+              addTrackRecord(r);
+              if (r.collectionId) albumIds.add(r.collectionId);
+            }
           });
         }
-      });
+
+        if (albumRes.ok) {
+          const aData = await albumRes.json();
+          (aData.results || []).forEach(alb => {
+            if (alb.collectionId && isTargetArtist(alb.artistName, group)) {
+              albumIds.add(alb.collectionId);
+            }
+          });
+        }
+
+        songs = Array.from(songMap.values());
+        songs.forEach(s => { if (!placements[s.id]) placements[s.id] = "POOL"; });
+        updateFilterCounts();
+        renderBoard();
+      }
+
+      // 2. ดึงรายชื่อเพลงทั้งหมดในแต่ละอัลบั้มที่เจอ (สูงสุด 25 อัลบั้มแรก)
+      const targetAlbums = Array.from(albumIds).slice(0, 25);
+      statusEl.textContent = `กำลังดึงเพลงในอัลบั้ม (${targetAlbums.length} อัลบั้ม)...`;
+
+      for (const albId of targetAlbums) {
+        try {
+          const lookupRes = await fetch(
+            `https://itunes.apple.com/lookup?id=${encodeURIComponent(albId)}&country=JP&entity=song&limit=200`
+          );
+          if (lookupRes.ok) {
+            const lData = await lookupRes.json();
+            (lData.results || []).forEach(item => {
+              if (item.wrapperType === "track" && item.trackName) {
+                addTrackRecord(item);
+              }
+            });
+          }
+        } catch (_) {}
+      }
 
       songs = Array.from(songMap.values());
-      placements = {};
-      songs.forEach(s => { placements[s.id] = "POOL"; });
+      songs.forEach(s => { if (!placements[s.id]) placements[s.id] = "POOL"; });
       updateFilterCounts();
       renderBoard();
+      statusEl.textContent = `ดึงมาแล้ว ${songs.length} เพลงจากสโตร์ญี่ปุ่น`;
     } catch (_) {
-      // ใช้รายการที่มีต่อได้ทันที
+      statusEl.textContent = "เชื่อมต่อสโตร์ไม่สำเร็จ กรุณารีเฟรชหน้าใหม่อีกครั้ง";
     }
   }
 
