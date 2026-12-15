@@ -228,7 +228,6 @@
       font-size: 0.78rem;
     }
 
-    /* ไม่ล็อค min-height แคบเกินไป เพื่อไม่ให้การ์ดแถวล่างสุดทะลุออกนอกกล่อง */
     .tier-card-row {
       display: flex;
       flex-direction: row;
@@ -269,7 +268,6 @@
       outline: 2px dashed #64748b;
     }
 
-    /* การ์ดเพลง: ปกสี่เหลี่ยม + แถบชื่อติดกันสนิท ไม่มีช่องว่าง ไม่ล้นขอบ */
     .song-tile {
       width: 96px;
       background: #1e3a8a;
@@ -327,7 +325,6 @@
       background: #ef4444;
     }
 
-    /* ใช้ block/table-cell แทน flex เพื่อไม่ให้ตัวอักษรวิ่งออกนอกกรอบด้านข้าง */
     .song-tile .title-box {
       width: 100%;
       padding: 5px 4px;
@@ -922,7 +919,7 @@
     return "0.58rem";
   }
 
-  // วัดความกว้างตัวอักษรจริงบน Canvas เพื่อไม่ให้ข้อความล้นกรอบซ้ายขวาหรือหั่นคำมั่ว
+  // วัดความกว้างตัวอักษรจริงบน Canvas ให้ไม่เกิน maxWidth ทุกบรรทัด
   function wrapTextByWidth(ctx, text, maxWidth, maxLines = 3) {
     const clean = String(text || "").trim().replace(/\s+/g, " ");
     if (!clean) return [""];
@@ -974,6 +971,28 @@
     }
 
     return lines.slice(0, maxLines);
+  }
+
+  // เลือกขนาดฟอนต์บน Canvas ที่วัดแล้วว่าทุกบรรทัดกว้างไม่เกิน maxWidth
+  function fitCanvasTextLines(ctx, text, maxWidth, maxLines = 3) {
+    const sizes = [10.5, 9.2, 8, 7];
+    for (const sz of sizes) {
+      ctx.font = `900 ${sz}px ${CANVAS_FONT}`;
+      const lines = wrapTextByWidth(ctx, text, maxWidth, maxLines);
+      const allFit = lines.every(ln => ctx.measureText(ln).width <= maxWidth);
+      if (allFit) {
+        return { fontSize: sz, lines };
+      }
+    }
+    ctx.font = `900 7px ${CANVAS_FONT}`;
+    const fallbackLines = wrapTextByWidth(ctx, text, maxWidth, maxLines).map(ln => {
+      let s = ln;
+      while (s.length > 1 && ctx.measureText(s).width > maxWidth) {
+        s = s.slice(0, -1);
+      }
+      return s;
+    });
+    return { fontSize: 7, lines: fallbackLines };
   }
 
   function makeCoverSVG(title, subtitle, c1, c2, textCol) {
@@ -1656,7 +1675,7 @@
 
       const cardW = 108;
       const coverH = 108;
-      const labelH = 46;
+      const labelH = 48;
       const cardH = coverH + labelH;
       const cardGap = 10;
       const cols = Math.max(1, Math.floor((zoneW + cardGap) / (cardW + cardGap)));
@@ -1677,7 +1696,7 @@
         });
         tierItems[t] = list;
         const rowsCount = Math.max(1, Math.ceil(list.length / cols));
-        const rowBoxH = Math.max(152, rowsCount * (cardH + cardGap) + 18);
+        const rowBoxH = Math.max(154, rowsCount * (cardH + cardGap) + 18);
         tierItems[t + "_h"] = rowBoxH;
         totalRowsHeight += rowBoxH + 14;
       });
@@ -1734,17 +1753,16 @@
             coverPaletteCache.set(song.cover, songColor);
           }
 
-          // การ์ดรวม (ปก + ชื่อเพลงต่อกันสนิทไม่มีช่องว่าง)
-          ctx.fillStyle = songColor.bg;
+          // การ์ดรวม (ปก + ชื่อเพลงต่อกันสนิทไม่มีช่องว่าง) พร้อม clip ป้องกันข้อความล้นกรอบ
+          ctx.save();
           drawRoundedRect(ctx, x, y, cardW, cardH, 10);
-          ctx.fill();
+          ctx.clip();
+
+          ctx.fillStyle = songColor.bg;
+          ctx.fillRect(x, y, cardW, cardH);
 
           if (imgObj) {
-            ctx.save();
-            drawRoundedRect(ctx, x, y, cardW, coverH, 10);
-            ctx.clip();
             ctx.drawImage(imgObj, x, y, cardW, coverH);
-            ctx.restore();
           } else {
             ctx.fillStyle = "#e2e8f0";
             ctx.fillRect(x, y, cardW, coverH);
@@ -1755,16 +1773,13 @@
             ctx.textAlign = "left";
           }
 
-          // วัดความกว้างตัวอักษรจริงและเลือกขนาดตัวอักษรอัตโนมัติไม่ให้ล้นขอบซ้ายขวา
-          const charLen = Array.from(String(song.trackName || "").trim()).length;
-          const fontSize = charLen <= 11 ? 11 : charLen <= 18 ? 9.5 : 8.5;
-          ctx.font = `900 ${fontSize}px ${CANVAS_FONT}`;
-          const lines = wrapTextByWidth(ctx, song.trackName, cardW - 8, 3);
-          const lineStep = fontSize + 2.2;
+          const { fontSize, lines } = fitCanvasTextLines(ctx, song.trackName, cardW - 10, 3);
+          const lineStep = fontSize + 2;
           const textCenterY = y + coverH + labelH / 2;
           const firstLineY = textCenterY - ((lines.length - 1) * lineStep) / 2;
 
           ctx.fillStyle = songColor.text;
+          ctx.font = `900 ${fontSize}px ${CANVAS_FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
 
@@ -1772,8 +1787,7 @@
             ctx.fillText(ln, x + cardW / 2, firstLineY + lIdx * lineStep);
           });
 
-          ctx.textAlign = "left";
-          ctx.textBaseline = "alphabetic";
+          ctx.restore();
         }
 
         curY += rowBoxH + 14;
