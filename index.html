@@ -63,10 +63,9 @@
       color: #0f172a;
     }
 
-    /* การ์ดโลโก้ของแต่ละวง */
     .group-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
       gap: 16px;
       margin-bottom: 28px;
     }
@@ -79,7 +78,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
       cursor: pointer;
       position: relative;
       overflow: hidden;
@@ -91,28 +89,21 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
     }
-    .group-logo-badge {
+    .group-card img.uploaded-cover {
       width: 100%;
       height: 100%;
-      border-radius: 14px;
+      object-fit: cover;
+      display: block;
+    }
+    .group-fallback-badge {
+      width: 100%;
+      height: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-    }
-    .group-logo-main {
+      padding: 12px;
       font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.3px;
-      word-break: break-word;
-    }
-    .group-logo-line {
-      width: 44px;
-      height: 3px;
-      border-radius: 999px;
-      margin-top: 8px;
-      opacity: 0.75;
+      line-height: 1.15;
     }
 
     .game-topbar {
@@ -522,10 +513,12 @@
 <audio id="quick-audio"></audio>
 
 <script>
-  // โลโก้ของแต่ละวงบนหน้าเลือกวง
+  const REPO_RAW_BASE = "https://raw.githubusercontent.com/watanabefxx-bit/jpop-tierlist/main/";
+
   const GROUPS = [
     {
       id: "snowman",
+      coverFile: "snowman.jpg",
       artistMatch: ["snow man"],
       displayName: "Snow Man",
       bg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)",
@@ -537,6 +530,7 @@
     },
     {
       id: "naniwa",
+      coverFile: "naniwa.jpg",
       artistMatch: ["なにわ男子", "naniwa danshi"],
       displayName: "なにわ男子",
       bg: "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)",
@@ -548,6 +542,7 @@
     },
     {
       id: "sixtones",
+      coverFile: "sixtones.jpg",
       artistMatch: ["sixtones"],
       displayName: "SixTONES",
       bg: "linear-gradient(135deg, #18181b 0%, #3f3f46 100%)",
@@ -559,6 +554,7 @@
     },
     {
       id: "kp",
+      coverFile: "kp.jpg",
       artistMatch: ["king & prince", "king and prince"],
       displayName: "King & Prince",
       bg: "linear-gradient(135deg, #fef9c3 0%, #fde047 100%)",
@@ -570,6 +566,7 @@
     },
     {
       id: "milk",
+      coverFile: "milk.jpg",
       artistMatch: ["m!lk"],
       displayName: "M!LK",
       bg: "linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%)",
@@ -581,6 +578,7 @@
     },
     {
       id: "hsj",
+      coverFile: "hsj.jpg",
       artistMatch: ["hey! say! jump", "hey!say!jump"],
       displayName: "Hey! Say! JUMP",
       bg: "linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%)",
@@ -592,7 +590,6 @@
     }
   ];
 
-  // รายชื่อเพลงเฉพาะของแต่ละวงญี่ปุ่น (ห้ามเอาศิลปินอื่นชื่อซ้ำมาปน)
   const CATALOG = {
     snowman: [
       { t: "D.D.", a: "D.D. / Imitation Rain", n: 1, title: true },
@@ -942,12 +939,23 @@
       const card = document.createElement("div");
       card.className = "group-card";
       card.style.background = g.bg;
-      card.innerHTML = `
-        <div class="group-logo-badge">
-          <div class="group-logo-main" style="color:${g.color};font-size:${g.fontSize};">${g.displayName}</div>
-          <div class="group-logo-line" style="background:${g.color};"></div>
-        </div>
-      `;
+
+      const uploadedUrl = g.coverFile ? `${REPO_RAW_BASE}${g.coverFile}` : "";
+      const img = document.createElement("img");
+      img.className = "uploaded-cover";
+      img.src = uploadedUrl;
+      img.alt = g.displayName;
+      img.onerror = () => {
+        img.remove();
+        const fb = document.createElement("div");
+        fb.className = "group-fallback-badge";
+        fb.style.color = g.color;
+        fb.style.fontSize = g.fontSize;
+        fb.textContent = g.displayName;
+        card.appendChild(fb);
+      };
+
+      card.appendChild(img);
       card.onclick = () => openGroupGamePage(g);
       grid.appendChild(card);
     });
@@ -956,14 +964,15 @@
   function isExactTargetArtist(artistName, group) {
     const a = String(artistName || "").toLowerCase().trim();
     if (!a) return false;
-    return group.artistMatch.some(m => a === m || a.startsWith(m + " ") || a.startsWith(m + "(") || a.startsWith(m + "（"));
+    return group.artistMatch.some(m =>
+      a === m || a.startsWith(m + " ") || a.startsWith(m + "(") || a.startsWith(m + "（")
+    );
   }
 
   async function loadSongsForGroup(group) {
     document.getElementById("current-group-banner").textContent = group.displayName;
     const pal = TIER_PALETTES[group.iconType];
 
-    // สร้างรายการเพลงเฉพาะของวงนี้ (ไม่ซ้ำชื่อเพลง)
     const uniqueByTitle = new Map();
     (CATALOG[group.id] || []).forEach((item, idx) => {
       const key = item.t.trim().toLowerCase();
@@ -986,7 +995,6 @@
     updateFilterCounts();
     renderBoard();
 
-    // ดึงปกและเสียงพรีวิวจาก iTunes เฉพาะที่ artistName ตรงกับวงนี้เท่านั้น
     try {
       const res = await fetch(
         `https://itunes.apple.com/search?term=${encodeURIComponent(group.displayName)}&country=JP&entity=song&limit=100`
@@ -1011,7 +1019,7 @@
 
       renderBoard();
     } catch (_) {
-      // ใช้รายการตั้งต้นต่อได้ทันที
+      // ใช้ข้อมูลตั้งต้นต่อได้ทันที
     }
   }
 
