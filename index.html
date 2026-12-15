@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>เว็บทำ J-Pop Tier List</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800;900&family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
       --bg-page: #ffffff;
@@ -21,13 +20,14 @@
       font-family: 'Noto Sans Thai', 'Noto Sans JP', sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
-      padding-bottom: 180px;
+      padding-bottom: 190px;
+      overflow-x: hidden;
     }
 
     .wrap {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 24px 16px;
+      padding: 20px 14px;
     }
 
     .page-view {
@@ -43,21 +43,21 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .site-header { margin-bottom: 24px; }
+    .site-header { margin-bottom: 20px; }
     .site-header h1 {
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: #0b132b;
       letter-spacing: -0.5px;
       margin-bottom: 4px;
     }
     .site-header p {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-sub);
     }
 
     .section-heading {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin-bottom: 12px;
       color: #0f172a;
@@ -65,14 +65,14 @@
 
     .group-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .group-card {
       aspect-ratio: 1 / 1;
-      border-radius: 22px;
+      border-radius: 20px;
       border: 3px solid transparent;
       display: flex;
       flex-direction: column;
@@ -81,12 +81,12 @@
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
       text-align: center;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
     .group-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
     }
     .group-card img.uploaded-cover {
@@ -112,35 +112,29 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 2px solid #e2e8f0;
       background: #ffffff;
       color: #0f172a;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       font-family: inherit;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-      transition: 0.15s;
-    }
-    .back-btn:hover {
-      background: #f8fafc;
-      transform: translateX(-2px);
     }
 
     .workspace {
       background: var(--bg-tier);
-      border-radius: 24px;
-      padding: 18px;
+      border-radius: 22px;
+      padding: 14px;
       border: 1px solid var(--border-soft);
-      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .top-bar {
@@ -148,27 +142,28 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .filter-pills {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      flex: 1 1 320px;
     }
     .pill-btn {
       background: #ffffff;
       color: var(--primary);
       border: 2px solid #fdba74;
       border-radius: 999px;
-      padding: 8px 15px;
-      font-size: 0.88rem;
+      padding: 7px 12px;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-      transition: 0.15s;
+      white-space: nowrap;
     }
     .pill-btn:not(.active) {
       background: rgba(255, 255, 255, 0.72);
@@ -178,98 +173,100 @@
     .tool-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
     .search-mini {
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-family: inherit;
-      width: 185px;
+      width: 170px;
+      max-width: 100%;
     }
     .btn-soft {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       border: none;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       cursor: pointer;
       font-family: inherit;
-      transition: 0.15s;
+      white-space: nowrap;
     }
     .btn-save { background: var(--primary); color: #fff; }
     .btn-save:hover { filter: brightness(0.92); }
     .btn-reset { background: #fee2e2; color: #b91c1c; }
     .btn-reset:hover { background: #fecaca; }
 
-    /* กระดานเรียงต่อกันลงมาเป็นชั้นๆ แบบรูปแรก */
+    /* กระดานเรียงต่อกันลงมาเป็นชั้นๆ */
     #capture-box {
       background: var(--bg-tier);
-      padding: 14px;
-      border-radius: 22px;
-      transition: background 0.25s ease;
+      padding: 12px;
+      border-radius: 20px;
     }
     .capture-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 6px 12px;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 2px 4px 10px;
       font-weight: 900;
       color: #0f172a;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
     }
     .capture-title small {
       font-weight: 700;
       color: #475569;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .tier-card-row {
       display: flex;
+      flex-direction: row;
       align-items: stretch;
       background: #ffffff;
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      min-height: 124px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 10px;
+      min-height: 112px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       border: 1px solid rgba(15, 23, 42, 0.07);
     }
     .tier-card-row:last-child { margin-bottom: 0; }
 
     .cat-badge-wrap {
-      width: 92px;
-      min-width: 92px;
+      width: 78px;
+      min-width: 78px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-right: 12px;
+      margin-right: 10px;
       border-right: 1px solid #f1f5f9;
-      padding-right: 8px;
+      padding-right: 6px;
     }
 
     .tier-dropzone {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-content: flex-start;
-      min-height: 96px;
+      min-height: 90px;
       padding: 2px;
-      border-radius: 12px;
-      transition: background 0.15s;
+      border-radius: 10px;
     }
     .tier-dropzone.drag-over {
       background: #f1f5f9;
       outline: 2px dashed #64748b;
     }
 
-    /* การ์ดเพลงแบบปกสี่เหลี่ยม + ป้ายชื่อด้านล่าง */
     .song-tile {
-      width: 96px;
+      width: 88px;
       background: #ffffff;
       border-radius: 10px;
       overflow: hidden;
@@ -279,23 +276,26 @@
       user-select: none;
       flex-shrink: 0;
       position: relative;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
     }
     .song-tile:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.12);
     }
-    .song-tile:active { cursor: grabbing; }
+    .song-tile.selected-song {
+      outline: 3px solid #ea580c;
+      transform: translateY(-2px);
+    }
 
     .song-cover-wrap {
       position: relative;
-      width: 96px;
-      height: 82px;
+      width: 88px;
+      height: 74px;
       background: #e2e8f0;
     }
     .song-cover-wrap img {
-      width: 96px;
-      height: 82px;
+      width: 88px;
+      height: 74px;
       object-fit: cover;
       display: block;
     }
@@ -303,13 +303,13 @@
       position: absolute;
       right: 4px;
       bottom: 4px;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
       border: 2px solid #ffffff;
       background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -321,14 +321,14 @@
     }
 
     .song-tile .title-box {
-      padding: 5px 4px;
-      font-size: 0.7rem;
+      padding: 4px 3px;
+      font-size: 0.68rem;
       font-weight: 800;
-      line-height: 1.18;
+      line-height: 1.15;
       color: #ffffff;
       background: #1e3a8a;
       text-align: center;
-      min-height: 36px;
+      min-height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -337,17 +337,16 @@
 
     .pool-card {
       background: #ffffff;
-      border-radius: 20px;
-      padding: 16px;
-      margin-top: 14px;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .pool-header {
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: #0f172a;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -357,22 +356,13 @@
     .pool-scroll-row {
       display: flex;
       flex-direction: row;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      scroll-behavior: smooth;
-    }
-    .pool-scroll-row::-webkit-scrollbar { height: 10px; }
-    .pool-scroll-row::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 999px;
-    }
-    .pool-scroll-row::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 999px;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
     }
 
-    /* แถบฟังเพลงและเลือกระดับแบบรูปสอง (ติดด้านล่างจอเมื่อกดเลือกเพลง) */
+    /* แถบฟังเพลง + เลือกระดับด้านล่าง */
     .player-dock {
       position: fixed;
       left: 0;
@@ -381,13 +371,13 @@
       z-index: 220;
       background: #ffffff;
       border-top: 3px solid #fdba74;
-      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.14);
-      padding: 14px 18px 18px;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16);
+      padding: 12px 14px 16px;
       display: none;
     }
     .player-dock.show {
       display: block;
-      animation: slideUp 0.2s ease;
+      animation: slideUp 0.18s ease;
     }
     @keyframes slideUp {
       from { transform: translateY(100%); }
@@ -403,66 +393,60 @@
       position: absolute;
       top: -2px;
       right: 0;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       border: none;
       background: transparent;
       color: #0f172a;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
     }
-    .dock-close-btn:hover { background: #f1f5f9; }
-
     .dock-top {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding-right: 36px;
+      gap: 12px;
+      padding-right: 34px;
     }
     .dock-cover-card {
-      width: 86px;
-      min-width: 86px;
-      border-radius: 12px;
+      width: 76px;
+      min-width: 76px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
     }
     .dock-cover-card img {
-      width: 86px;
-      height: 72px;
+      width: 76px;
+      height: 64px;
       object-fit: cover;
       display: block;
     }
     .dock-cover-label {
       background: #38bdf8;
       color: #0f172a;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 900;
       font-style: italic;
-      padding: 4px 5px;
+      padding: 3px 4px;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .dock-meta {
-      flex: 1;
-      min-width: 0;
-    }
+    .dock-meta { flex: 1; min-width: 0; }
     .dock-title {
-      font-size: 1.2rem;
+      font-size: 1.08rem;
       font-weight: 900;
       color: #0f172a;
       line-height: 1.2;
       margin-bottom: 2px;
     }
     .dock-album {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #475569;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -470,44 +454,43 @@
     .dock-controls {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .dock-play-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 18px;
+      gap: 5px;
+      padding: 6px 16px;
       border-radius: 999px;
       border: none;
       background: #231208;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
       font-family: inherit;
     }
     .dock-apple-link {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #334155;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
     .dock-status {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: #64748b;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
-    /* ปุ่มเลือกระดับ S A B C D ด้านล่างในแถบฟังเพลง ใช้ไอคอน/รูปทรงเดียวกับแต่ละวง */
     .dock-tiers-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 12px;
-      padding-top: 10px;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid #f1f5f9;
       flex-wrap: wrap;
     }
@@ -516,28 +499,104 @@
       border: none;
       cursor: pointer;
       padding: 2px;
-      border-radius: 12px;
-      transition: transform 0.14s ease, filter 0.14s ease;
+      border-radius: 10px;
+      transition: transform 0.14s ease;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .dock-tier-icon-btn:hover {
-      transform: translateY(-3px) scale(1.06);
-      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.16));
-    }
+    .dock-tier-icon-btn:active { transform: scale(0.94); }
     .dock-pool-btn {
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
-    .dock-pool-btn:hover { background: #e2e8f0; }
+
+    /* โมดอลแสดงรูป Tier List ที่สร้างเสร็จแล้วพร้อมปุ่มดาวน์โหลดเข้าเครื่อง */
+    .export-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .export-modal-bg.show { display: flex; }
+    .export-modal-box {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 720px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .export-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .export-head h3 { font-size: 1.1rem; font-weight: 900; }
+    .export-preview-img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .export-tip {
+      font-size: 0.82rem;
+      color: #475569;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .export-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .btn-primary-dl {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .site-header h1 { font-size: 1.5rem; }
+      .group-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .cat-badge-wrap { width: 64px; min-width: 64px; margin-right: 8px; padding-right: 4px; }
+      .song-tile { width: 76px; }
+      .song-cover-wrap, .song-cover-wrap img { width: 76px; height: 64px; }
+      .song-tile .title-box { font-size: 0.64rem; min-height: 32px; padding: 3px; }
+      .search-mini { width: 100%; flex: 1 1 100%; }
+      .dock-title { font-size: 0.98rem; }
+    }
   </style>
 </head>
 <body>
@@ -605,7 +664,7 @@
 
       <div class="pool-card">
         <div class="pool-header">
-          <span>เหลือ <span id="remaining-count">0</span> เพลง แตะเพื่อฟังเพลงและเลือกระดับ หรือกดค้างแล้วลาก</span>
+          <span>เหลือ <span id="remaining-count">0</span> เพลง แตะเพื่อฟังเพลงและเลือกระดับ</span>
         </div>
         <div class="pool-scroll-row" data-tier="POOL" id="pool-row"></div>
       </div>
@@ -613,14 +672,14 @@
   </div>
 </div>
 
-<!-- แถบฟังเพลง + เลือกระดับแบบรูปสอง ใช้ไอคอนเดียวกับแต่ละวง -->
+<!-- แถบฟังเพลง + เลือกระดับด้านล่าง -->
 <div class="player-dock" id="player-dock">
   <div class="dock-inner">
     <button type="button" class="dock-close-btn" onclick="closePlayerDock()" title="ปิด">✕</button>
 
     <div class="dock-top">
       <div class="dock-cover-card">
-        <img id="dock-cover" src="" alt="cover" crossorigin="anonymous" />
+        <img id="dock-cover" src="" alt="cover" />
         <div class="dock-cover-label" id="dock-cover-label">Song</div>
       </div>
 
@@ -639,6 +698,24 @@
     </div>
 
     <div class="dock-tiers-row" id="dock-tiers-row"></div>
+  </div>
+</div>
+
+<!-- หน้าต่างแสดงรูป Tier List ที่สร้างเสร็จแล้ว กดบันทึกเข้าเครื่องได้จริง -->
+<div class="export-modal-bg" id="export-modal-bg" onclick="closeExportModal()">
+  <div class="export-modal-box" onclick="event.stopPropagation()">
+    <div class="export-head">
+      <h3>รูป Tier List พร้อมเซฟเข้าเครื่อง</h3>
+      <button type="button" class="dock-close-btn" style="position:static;" onclick="closeExportModal()">✕</button>
+    </div>
+    <img id="export-preview-img" class="export-preview-img" alt="Tier List Preview" />
+    <div class="export-tip">
+      <strong>วิธีเซฟเข้าเครื่อง:</strong> กดปุ่ม <strong>ดาวน์โหลด PNG</strong> ด้านล่าง หรือบนมือถือ/ไอแพดสามารถ <strong>กดค้างที่รูปด้านบนแล้วเลือก "บันทึกภาพ"</strong> เข้าเครื่องได้ทันทีครับ
+    </div>
+    <div class="export-actions">
+      <a id="export-download-link" class="btn-primary-dl" download="jpop-tierlist.png">⬇ ดาวน์โหลด PNG</a>
+      <button type="button" class="btn-soft" style="background:#e2e8f0;color:#0f172a;" onclick="closeExportModal()">ปิด</button>
+    </div>
   </div>
 </div>
 
@@ -798,7 +875,7 @@
     }
   };
 
-  function renderDogSVG(tier, c, size = 76) {
+  function renderDogSVG(tier, c, size = 68) {
     return `
       <svg width="${size}" height="${Math.round(size * 0.85)}" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="22" cy="36" rx="11" ry="19" transform="rotate(16 22 36)" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6"/>
@@ -809,7 +886,7 @@
     `;
   }
 
-  function renderCatSVG(tier, c, size = 76) {
+  function renderCatSVG(tier, c, size = 68) {
     return `
       <svg width="${size}" height="${Math.round(size * 0.85)}" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
         <polygon points="24,38 20,11 44,26" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
@@ -824,7 +901,7 @@
     `;
   }
 
-  function buildBadgeSVG(iconType, tier, c, size = 76) {
+  function buildBadgeSVG(iconType, tier, c, size = 68) {
     const h = Math.round(size * 0.88);
     if (iconType === "snowman") {
       return `
@@ -907,7 +984,7 @@
         group.iconType,
         tier,
         palette[tier],
-        78
+        68
       );
     });
 
@@ -918,7 +995,7 @@
       btn.type = "button";
       btn.className = "dock-tier-icon-btn";
       btn.title = `จัดลงระดับ ${tier}`;
-      btn.innerHTML = buildBadgeSVG(group.iconType, tier, palette[tier], 56);
+      btn.innerHTML = buildBadgeSVG(group.iconType, tier, palette[tier], 50);
       btn.onclick = () => assignActiveSongToTier(tier);
       dockTiersRow.appendChild(btn);
     });
@@ -1246,7 +1323,7 @@
       if (zone === "POOL" && !matchKeyword) return;
 
       const tile = document.createElement("div");
-      tile.className = `song-tile ${song.isTitle ? "title-track" : ""}`;
+      tile.className = `song-tile ${currentDockSong && currentDockSong.id === song.id ? "selected-song" : ""}`;
       tile.draggable = true;
       tile.dataset.songId = song.id;
 
@@ -1255,7 +1332,7 @@
 
       tile.innerHTML = `
         <div class="song-cover-wrap">
-          <img src="${song.cover}" alt="${song.trackName}" crossorigin="anonymous" onerror="this.src='${fallbackArt}'" />
+          <img src="${song.cover}" alt="${song.trackName}" onerror="this.src='${fallbackArt}'" />
           <button type="button" class="mini-play-btn ${isPlaying ? "playing" : ""}" title="ฟังตัวอย่าง">${isPlaying ? "■" : "▶"}</button>
         </div>
         <div class="title-box" title="${song.trackName} (${song.collectionName})">${song.trackName}</div>
@@ -1319,17 +1396,189 @@
     renderBoard();
   }
 
-  async function saveAsImage() {
-    const box = document.getElementById("capture-box");
-    const canvas = await html2canvas(box, {
-      useCORS: true,
-      backgroundColor: activeGroup.workspaceBg,
-      scale: 2
+  function loadImageSafe(url) {
+    return new Promise(resolve => {
+      if (!url) return resolve(null);
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      const timer = setTimeout(() => resolve(null), 2500);
+      img.onload = () => {
+        clearTimeout(timer);
+        resolve(img);
+      };
+      img.onerror = () => {
+        clearTimeout(timer);
+        resolve(null);
+      };
+      img.src = url;
     });
-    const link = document.createElement("a");
-    link.download = `${activeGroup.id}-jpop-tierlist.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.closePath();
+  }
+
+  async function saveAsImage() {
+    const btn = document.getElementById("btn-save-img");
+    const oldText = btn.textContent;
+    btn.textContent = "กำลังสร้างรูป...";
+    btn.disabled = true;
+
+    try {
+      const tiers = ["S", "A", "B", "C", "D"];
+      const pal = TIER_PALETTES[activeGroup.iconType];
+      const canvasW = 960;
+      const padX = 24;
+      const badgeW = 96;
+      const gapX = 16;
+      const zoneStartX = padX + 14 + badgeW + gapX;
+      const zoneW = canvasW - zoneStartX - padX - 14;
+      const cardW = 94;
+      const coverH = 76;
+      const labelH = 34;
+      const cardH = coverH + labelH;
+      const cardGap = 8;
+      const cols = Math.max(1, Math.floor((zoneW + cardGap) / (cardW + cardGap)));
+
+      const tierItems = {};
+      let totalRowsHeight = 0;
+
+      tiers.forEach(t => {
+        const list = songs.filter(s => {
+          if (filterMode === "ALBUM_ONLY" && s.isTitle) return false;
+          if (filterMode === "TITLE" && !s.isTitle) return false;
+          return placements[s.id] === t;
+        });
+        tierItems[t] = list;
+        const rowsCount = Math.max(1, Math.ceil(list.length / cols));
+        const rowBoxH = Math.max(126, rowsCount * (cardH + cardGap) + 18);
+        tierItems[t + "_h"] = rowBoxH;
+        totalRowsHeight += rowBoxH + 12;
+      });
+
+      const headerH = 68;
+      const canvasH = headerH + totalRowsHeight + 24;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = canvasW * 2;
+      canvas.height = canvasH * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+
+      // พื้นหลังกระดาน
+      ctx.fillStyle = activeGroup.workspaceBg || "#fff3e8";
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      // หัวกระดาน
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 24px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
+      ctx.fillText(`${activeGroup.displayName} Tier List`, padX + 4, 42);
+
+      let curY = headerH;
+
+      for (const t of tiers) {
+        const list = tierItems[t];
+        const rowBoxH = tierItems[t + "_h"];
+        const c = pal[t];
+
+        // กล่องแถวระดับสีขาว
+        ctx.fillStyle = "#ffffff";
+        drawRoundedRect(ctx, padX, curY, canvasW - padX * 2, rowBoxH, 18);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.08)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // ป้ายระดับ S-D
+        ctx.fillStyle = c.main;
+        drawRoundedRect(ctx, padX + 14, curY + (rowBoxH - 72) / 2, badgeW, 72, 14);
+        ctx.fill();
+        ctx.strokeStyle = c.stroke;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = c.text;
+        ctx.font = "900 30px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(t, padX + 14 + badgeW / 2, curY + rowBoxH / 2 + 1);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+
+        // วาดการ์ดเพลงในแถว
+        for (let idx = 0; idx < list.length; idx++) {
+          const song = list[idx];
+          const colIdx = idx % cols;
+          const rowIdx = Math.floor(idx / cols);
+          const x = zoneStartX + colIdx * (cardW + cardGap);
+          const y = curY + 12 + rowIdx * (cardH + cardGap);
+
+          // พื้นปก
+          ctx.fillStyle = "#e2e8f0";
+          drawRoundedRect(ctx, x, y, cardW, coverH, 8);
+          ctx.fill();
+
+          const imgObj = await loadImageSafe(song.cover);
+          if (imgObj) {
+            ctx.save();
+            drawRoundedRect(ctx, x, y, cardW, coverH, 8);
+            ctx.clip();
+            ctx.drawImage(imgObj, x, y, cardW, coverH);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = c.main;
+            ctx.font = "900 22px 'Noto Sans JP', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("♪", x + cardW / 2, y + coverH / 2 + 8);
+            ctx.textAlign = "left";
+          }
+
+          // แถบชื่อเพลงด้านล่าง
+          ctx.fillStyle = c.main;
+          drawRoundedRect(ctx, x, y + coverH + 2, cardW, labelH - 2, 6);
+          ctx.fill();
+
+          ctx.fillStyle = c.text;
+          ctx.font = "800 10px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          const shortTitle = String(song.trackName).slice(0, 14);
+          ctx.fillText(shortTitle, x + cardW / 2, y + coverH + 17);
+          ctx.textAlign = "left";
+        }
+
+        curY += rowBoxH + 12;
+      }
+
+      const dataUrl = canvas.toDataURL("image/png");
+      const fileName = `${activeGroup.id}-jpop-tierlist.png`;
+
+      const previewImg = document.getElementById("export-preview-img");
+      const dlLink = document.getElementById("export-download-link");
+      previewImg.src = dataUrl;
+      dlLink.href = dataUrl;
+      dlLink.download = fileName;
+
+      // ทริกเกอร์ดาวน์โหลดอัตโนมัติบนเดสก์ท็อปด้วย
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      document.getElementById("export-modal-bg").classList.add("show");
+    } catch (_) {
+      alert("สร้างรูปไม่สำเร็จ ลองใหม่อีกครั้งครับ");
+    } finally {
+      btn.textContent = oldText;
+      btn.disabled = false;
+    }
+  }
+
+  function closeExportModal() {
+    document.getElementById("export-modal-bg").classList.remove("show");
   }
 
   document.getElementById("search-input").addEventListener("input", renderBoard);
