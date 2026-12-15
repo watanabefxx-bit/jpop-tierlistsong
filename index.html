@@ -852,51 +852,54 @@
     return lum > 0.58 ? "#0f172a" : "#ffffff";
   }
 
+  // ดึงสีจากแถบล่างของปกเพลงให้กลมกลืนและเนียนกับขอบปกที่สุด
   function extractColorFromImg(imgEl, fallbackBg, fallbackText) {
     try {
       if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) {
         return { bg: fallbackBg, text: fallbackText };
       }
       const c = document.createElement("canvas");
-      c.width = 28;
-      c.height = 28;
+      c.width = 32;
+      c.height = 32;
       const ctx = c.getContext("2d");
-      ctx.drawImage(imgEl, 0, 0, 28, 28);
-      const data = ctx.getImageData(0, 0, 28, 28).data;
+      ctx.drawImage(imgEl, 0, 0, 32, 32);
 
-      let sumR = 0, sumG = 0, sumB = 0, count = 0;
-      let best = { r: 0, g: 0, b: 0, score: -1 };
+      // เก็บตัวอย่างจากแถบล่างของปก (y = 22..31) เพื่อให้สีแถบชื่อต่อเนื่องกับด้านล่างของปกจริงๆ
+      const bottomData = ctx.getImageData(0, 22, 32, 10).data;
+      const allData = ctx.getImageData(0, 0, 32, 32).data;
 
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-        const a = data[i + 3];
-        if (a < 180) continue;
-
-        sumR += r;
-        sumG += g;
-        sumB += b;
-        count++;
-
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
-        const sat = max - min;
-        const score = sat * 1.6 + (max > 35 && max < 245 ? 20 : 0);
-        if (score > best.score) {
-          best = { r, g, b, score };
+      function getAvg(arr, skipExtreme = true) {
+        let rSum = 0, gSum = 0, bSum = 0, cnt = 0;
+        for (let i = 0; i < arr.length; i += 4) {
+          const r = arr[i], g = arr[i + 1], b = arr[i + 2], a = arr[i + 3];
+          if (a < 180) continue;
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          if (skipExtreme && max > 246 && min > 236) continue;
+          rSum += r; gSum += g; bSum += b; cnt++;
         }
+        if (!cnt) return null;
+        return {
+          r: Math.round(rSum / cnt),
+          g: Math.round(gSum / cnt),
+          b: Math.round(bSum / cnt)
+        };
       }
 
-      if (!count) return { bg: fallbackBg, text: fallbackText };
+      const bottomAvg = getAvg(bottomData, true) || getAvg(bottomData, false);
+      const fullAvg = getAvg(allData, true) || getAvg(allData, false);
+      if (!bottomAvg && !fullAvg) return { bg: fallbackBg, text: fallbackText };
 
-      const avgR = Math.round(sumR / count);
-      const avgG = Math.round(sumG / count);
-      const avgB = Math.round(sumB / count);
+      let r = bottomAvg ? bottomAvg.r : fullAvg.r;
+      let g = bottomAvg ? bottomAvg.g : fullAvg.g;
+      let b = bottomAvg ? bottomAvg.b : fullAvg.b;
 
-      const r = Math.round(best.r * 0.65 + avgR * 0.35);
-      const g = Math.round(best.g * 0.65 + avgG * 0.35);
-      const b = Math.round(best.b * 0.65 + avgB * 0.35);
+      // หากขอบล่างของปกสว่างจ้าเกินไป (เช่นปกขาวล้วน) ให้ผสมกับโทนหลักของปกเล็กน้อยไม่ให้กลืนหาย
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      if (lum > 0.92 && fullAvg) {
+        r = Math.round(r * 0.45 + fullAvg.r * 0.55);
+        g = Math.round(g * 0.45 + fullAvg.g * 0.55);
+        b = Math.round(b * 0.45 + fullAvg.b * 0.55);
+      }
 
       return {
         bg: `rgb(${r}, ${g}, ${b})`,
@@ -919,7 +922,6 @@
     return "0.58rem";
   }
 
-  // วัดความกว้างตัวอักษรจริงบน Canvas ให้ไม่เกิน maxWidth ทุกบรรทัด
   function wrapTextByWidth(ctx, text, maxWidth, maxLines = 3) {
     const clean = String(text || "").trim().replace(/\s+/g, " ");
     if (!clean) return [""];
@@ -973,7 +975,6 @@
     return lines.slice(0, maxLines);
   }
 
-  // เลือกขนาดฟอนต์บน Canvas ที่วัดแล้วว่าทุกบรรทัดกว้างไม่เกิน maxWidth
   function fitCanvasTextLines(ctx, text, maxWidth, maxLines = 3) {
     const sizes = [10.5, 9.2, 8, 7];
     for (const sz of sizes) {
@@ -1014,48 +1015,49 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
+  // กำหนดโทนไอคอนให้กลมกลืนและไม่เกิดสีขาวแหว่งบนวงเล็กๆ
   const TIER_PALETTES = {
     snowman: {
-      S: { main: "#0284c7", soft: "#e0f2fe", text: "#ffffff", stroke: "#0369a1" },
-      A: { main: "#38bdf8", soft: "#f0f9ff", text: "#0c4a6e", stroke: "#0284c7" },
-      B: { main: "#7dd3fc", soft: "#f0f9ff", text: "#0f172a", stroke: "#0ea5e9" },
-      C: { main: "#bae6fd", soft: "#f8fafc", text: "#1e293b", stroke: "#38bdf8" },
-      D: { main: "#e0f2fe", soft: "#ffffff", text: "#334155", stroke: "#7dd3fc" }
+      S: { main: "#0284c7", soft: "#7dd3fc", text: "#ffffff", stroke: "#0369a1" },
+      A: { main: "#0ea5e9", soft: "#bae6fd", text: "#ffffff", stroke: "#0369a1" },
+      B: { main: "#38bdf8", soft: "#e0f2fe", text: "#0c4a6e", stroke: "#0284c7" },
+      C: { main: "#7dd3fc", soft: "#e0f2fe", text: "#0c4a6e", stroke: "#0284c7" },
+      D: { main: "#bae6fd", soft: "#f0f9ff", text: "#0c4a6e", stroke: "#0284c7" }
     },
     pet: {
-      S: { main: "#db2777", soft: "#fce7f3", text: "#ffffff", stroke: "#be185d" },
-      A: { main: "#f472b6", soft: "#fdf2f8", text: "#ffffff", stroke: "#db2777" },
-      B: { main: "#ec4899", soft: "#fdf2f8", text: "#ffffff", stroke: "#be185d" },
-      C: { main: "#f472b6", soft: "#fff5fa", text: "#ffffff", stroke: "#be185d" },
-      D: { main: "#db2777", soft: "#fce7f3", text: "#ffffff", stroke: "#be185d" }
+      S: { main: "#db2777", soft: "#f9a8d4", text: "#ffffff", stroke: "#be185d" },
+      A: { main: "#ec4899", soft: "#fbcfe8", text: "#ffffff", stroke: "#be185d" },
+      B: { main: "#db2777", soft: "#f9a8d4", text: "#ffffff", stroke: "#be185d" },
+      C: { main: "#ec4899", soft: "#fbcfe8", text: "#ffffff", stroke: "#be185d" },
+      D: { main: "#db2777", soft: "#f9a8d4", text: "#ffffff", stroke: "#be185d" }
     },
     heart: {
-      S: { main: "#111827", soft: "#f3f4f6", text: "#ffffff", stroke: "#111827" },
-      A: { main: "#374151", soft: "#f9fafb", text: "#ffffff", stroke: "#1f2937" },
-      B: { main: "#6b7280", soft: "#f9fafb", text: "#ffffff", stroke: "#374151" },
-      C: { main: "#d1d5db", soft: "#ffffff", text: "#111827", stroke: "#4b5563" },
-      D: { main: "#ffffff", soft: "#ffffff", text: "#111827", stroke: "#111827" }
+      S: { main: "#111827", soft: "#4b5563", text: "#ffffff", stroke: "#111827" },
+      A: { main: "#1f2937", soft: "#6b7280", text: "#ffffff", stroke: "#111827" },
+      B: { main: "#374151", soft: "#9ca3af", text: "#ffffff", stroke: "#1f2937" },
+      C: { main: "#4b5563", soft: "#d1d5db", text: "#ffffff", stroke: "#1f2937" },
+      D: { main: "#6b7280", soft: "#e5e7eb", text: "#ffffff", stroke: "#374151" }
     },
     crown: {
-      S: { main: "#ca8a04", soft: "#fef9c3", text: "#ffffff", stroke: "#854d0e" },
-      A: { main: "#eab308", soft: "#fefce8", text: "#422006", stroke: "#a16207" },
-      B: { main: "#facc15", soft: "#fefce8", text: "#422006", stroke: "#ca8a04" },
-      C: { main: "#fde047", soft: "#fffbeb", text: "#713f12", stroke: "#eab308" },
-      D: { main: "#fef9c3", soft: "#ffffff", text: "#854d0e", stroke: "#ca8a04" }
+      S: { main: "#ca8a04", soft: "#fde047", text: "#ffffff", stroke: "#854d0e" },
+      A: { main: "#eab308", soft: "#fef08a", text: "#422006", stroke: "#854d0e" },
+      B: { main: "#facc15", soft: "#fef9c3", text: "#422006", stroke: "#854d0e" },
+      C: { main: "#fde047", soft: "#fef9c3", text: "#713f12", stroke: "#a16207" },
+      D: { main: "#fef08a", soft: "#fefce8", text: "#713f12", stroke: "#a16207" }
     },
     milk: {
-      S: { main: "#1d4ed8", soft: "#dbeafe", text: "#ffffff", stroke: "#1e3a8a" },
-      A: { main: "#2563eb", soft: "#eff6ff", text: "#ffffff", stroke: "#1d4ed8" },
-      B: { main: "#60a5fa", soft: "#eff6ff", text: "#0f172a", stroke: "#2563eb" },
-      C: { main: "#93c5fd", soft: "#f8fafc", text: "#1e3a8a", stroke: "#3b82f6" },
-      D: { main: "#dbeafe", soft: "#ffffff", text: "#1e3a8a", stroke: "#60a5fa" }
+      S: { main: "#1d4ed8", soft: "#93c5fd", text: "#ffffff", stroke: "#1e3a8a" },
+      A: { main: "#2563eb", soft: "#bfdbfe", text: "#ffffff", stroke: "#1e3a8a" },
+      B: { main: "#3b82f6", soft: "#dbeafe", text: "#ffffff", stroke: "#1d4ed8" },
+      C: { main: "#60a5fa", soft: "#eff6ff", text: "#0f172a", stroke: "#1d4ed8" },
+      D: { main: "#93c5fd", soft: "#eff6ff", text: "#1e3a8a", stroke: "#1d4ed8" }
     },
     flower: {
-      S: { main: "#dc2626", soft: "#fee2e2", text: "#ffffff", stroke: "#991b1b" },
-      A: { main: "#ef4444", soft: "#fef2f2", text: "#ffffff", stroke: "#dc2626" },
-      B: { main: "#f87171", soft: "#fef2f2", text: "#ffffff", stroke: "#dc2626" },
-      C: { main: "#fca5a5", soft: "#fff5f5", text: "#7f1d1d", stroke: "#ef4444" },
-      D: { main: "#fee2e2", soft: "#ffffff", text: "#991b1b", stroke: "#dc2626" }
+      S: { main: "#dc2626", soft: "#fca5a5", text: "#ffffff", stroke: "#991b1b" },
+      A: { main: "#ef4444", soft: "#fecaca", text: "#ffffff", stroke: "#991b1b" },
+      B: { main: "#f87171", soft: "#fee2e2", text: "#ffffff", stroke: "#b91c1c" },
+      C: { main: "#fca5a5", soft: "#fef2f2", text: "#7f1d1d", stroke: "#b91c1c" },
+      D: { main: "#fecaca", soft: "#fef2f2", text: "#7f1d1d", stroke: "#b91c1c" }
     }
   };
 
@@ -1391,6 +1393,15 @@
     return group.titleSongs.some(ts => lowTitle === ts || lowTitle.startsWith(ts + " "));
   }
 
+  function sortSongsOldestFirst(list) {
+    return list.sort((a, b) => {
+      const ta = a.releaseTs || Number.MAX_SAFE_INTEGER;
+      const tb = b.releaseTs || Number.MAX_SAFE_INTEGER;
+      if (ta !== tb) return ta - tb;
+      return (a.trackNumber || 999) - (b.trackNumber || 999);
+    });
+  }
+
   async function loadSongsFromAppleStore(group) {
     document.getElementById("current-group-banner").textContent = `${group.displayName} Tier List`;
     const statusEl = document.getElementById("load-status-label");
@@ -1416,13 +1427,17 @@
         ? r.artworkUrl100.replace("100x100", "300x300")
         : `${SITE_BASE}${group.coverFile}`;
 
-      const year = r.releaseDate ? String(r.releaseDate).slice(0, 4) : "";
+      const dateStr = String(r.releaseDate || "");
+      const year = dateStr ? dateStr.slice(0, 4) : "";
+      const parsedTs = dateStr ? Date.parse(dateStr) : NaN;
 
       songMap.set(simpleKey, {
         id: `${group.id}-${r.trackId || Math.random().toString(36).slice(2, 8)}`,
         trackName: r.trackName,
         collectionName: r.collectionName || "",
         releaseYear: year,
+        releaseTs: Number.isFinite(parsedTs) ? parsedTs : Number.MAX_SAFE_INTEGER,
+        trackNumber: Number(r.trackNumber) || 999,
         trackViewUrl: r.trackViewUrl || "",
         isTitle: detectTitleTrack(r.trackName, group),
         cover: coverUrl,
@@ -1456,7 +1471,7 @@
           });
         }
 
-        songs = Array.from(songMap.values());
+        songs = sortSongsOldestFirst(Array.from(songMap.values()));
         songs.forEach(s => { if (!placements[s.id]) placements[s.id] = "POOL"; });
         updateFilterCounts();
         renderBoard();
@@ -1481,11 +1496,11 @@
         } catch (_) {}
       }
 
-      songs = Array.from(songMap.values());
+      songs = sortSongsOldestFirst(Array.from(songMap.values()));
       songs.forEach(s => { if (!placements[s.id]) placements[s.id] = "POOL"; });
       updateFilterCounts();
       renderBoard();
-      statusEl.textContent = `ดึงมาแล้ว ${songs.length} เพลง`;
+      statusEl.textContent = `ดึงมาแล้ว ${songs.length} เพลง (เรียงจากเก่าสุดไปใหม่สุด)`;
     } catch (_) {
       statusEl.textContent = "เชื่อมต่อสโตร์ไม่สำเร็จ ลองรีเฟรชใหม่อีกครั้ง";
     }
@@ -1753,7 +1768,6 @@
             coverPaletteCache.set(song.cover, songColor);
           }
 
-          // การ์ดรวม (ปก + ชื่อเพลงต่อกันสนิทไม่มีช่องว่าง) พร้อม clip ป้องกันข้อความล้นกรอบ
           ctx.save();
           drawRoundedRect(ctx, x, y, cardW, cardH, 10);
           ctx.clip();
