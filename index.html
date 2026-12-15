@@ -25,7 +25,7 @@
     }
 
     .wrap {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 24px 16px;
     }
@@ -65,7 +65,7 @@
 
     .group-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
       gap: 16px;
       margin-bottom: 28px;
     }
@@ -154,7 +154,7 @@
 
     .filter-pills {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .pill-btn {
@@ -162,8 +162,8 @@
       color: var(--primary);
       border: 2px solid #bfdbfe;
       border-radius: 999px;
-      padding: 8px 18px;
-      font-size: 0.95rem;
+      padding: 8px 15px;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
@@ -171,7 +171,7 @@
       transition: 0.15s;
     }
     .pill-btn:not(.active) {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.7);
       border-color: transparent;
     }
 
@@ -261,7 +261,7 @@
     }
 
     .song-tile {
-      width: 104px;
+      width: 106px;
       background: #f8fafc;
       border-radius: 12px;
       overflow: hidden;
@@ -279,13 +279,13 @@
     .song-tile:active { cursor: grabbing; }
     .song-cover-wrap {
       position: relative;
-      width: 104px;
-      height: 84px;
+      width: 106px;
+      height: 86px;
       background: #e2e8f0;
     }
     .song-cover-wrap img {
-      width: 104px;
-      height: 84px;
+      width: 106px;
+      height: 86px;
       object-fit: cover;
       display: block;
     }
@@ -311,12 +311,12 @@
     }
     .song-tile .title-box {
       padding: 6px 5px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       line-height: 1.2;
       color: #0f172a;
       text-align: center;
-      min-height: 40px;
+      min-height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -440,7 +440,8 @@
     <section class="workspace" id="workspace-box">
       <div class="top-bar">
         <div class="filter-pills">
-          <button class="pill-btn active" id="btn-all" onclick="setFilterMode('ALL')">ทุกเพลง (0)</button>
+          <button class="pill-btn active" id="btn-album-only" onclick="setFilterMode('ALBUM_ONLY')">เพลงในบั้ม (ไม่ใช่ไตเติล) (0)</button>
+          <button class="pill-btn" id="btn-all" onclick="setFilterMode('ALL')">ทุกเพลง (0)</button>
           <button class="pill-btn" id="btn-title" onclick="setFilterMode('TITLE')">เพลงไตเติล (0)</button>
         </div>
 
@@ -513,13 +514,15 @@
 <audio id="quick-audio"></audio>
 
 <script>
-  const REPO_RAW_BASE = "https://raw.githubusercontent.com/watanabefxx-bit/jpop-tierlist/main/";
+  const SITE_BASE = "https://watanabefxx-bit.github.io/jpop-tierlist/";
 
   const GROUPS = [
     {
       id: "snowman",
       coverFile: "snowman.jpg",
+      searchTerms: ["Snow Man", "Snow Man アルバム", "スノーマン"],
       artistMatch: ["snow man"],
+      titleSongs: ["d.d.", "kissin' my lips", "stories", "grandeur", "hello hello", "secret touch", "ブラザービート", "オレンジkiss", "タペストリー", "w", "dangerholic", "love trigger", "we'll go together", "breakout", "君は僕のもの"],
       displayName: "Snow Man",
       bg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)",
       color: "#0369a1",
@@ -531,7 +534,9 @@
     {
       id: "naniwa",
       coverFile: "naniwa.jpg",
+      searchTerms: ["なにわ男子", "なにわ男子 アルバム", "Naniwa Danshi"],
       artistMatch: ["なにわ男子", "naniwa danshi"],
+      titleSongs: ["初心love", "the answer", "サチアレ", "ハッピーサプライズ", "special kiss", "make up day", "missing", "コイスルヒカリ"],
       displayName: "なにわ男子",
       bg: "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)",
       color: "#be185d",
@@ -543,7 +548,9 @@
     {
       id: "sixtones",
       coverFile: "sixtones.jpg",
+      searchTerms: ["SixTONES", "SixTONES アルバム"],
       artistMatch: ["sixtones"],
+      titleSongs: ["imitation rain", "navigator", "new era", "僕が僕じゃないみたいだ", "マスカラ", "共鳴", "good luck!", "ふたり", "わたし", "こっから", "creak", "音色"],
       displayName: "SixTONES",
       bg: "linear-gradient(135deg, #18181b 0%, #3f3f46 100%)",
       color: "#ffffff",
@@ -555,7 +562,9 @@
     {
       id: "kp",
       coverFile: "kp.jpg",
+      searchTerms: ["King & Prince", "King & Prince アルバム"],
       artistMatch: ["king & prince", "king and prince"],
+      titleSongs: ["シンデレラガール", "memorial", "君を待ってる", "koi-wazurai", "mazy night", "i promise", "magic touch", "beating hearts", "ichiban", "ツキヨミ", "彩り", "life goes on", "we are young", "なにもの", "halfmoon"],
       displayName: "King & Prince",
       bg: "linear-gradient(135deg, #fef9c3 0%, #fde047 100%)",
       color: "#854d0e",
@@ -567,7 +576,9 @@
     {
       id: "milk",
       coverFile: "milk.jpg",
+      searchTerms: ["M!LK", "M!LK アルバム"],
       artistMatch: ["m!lk"],
+      titleSongs: ["コーヒーが飲めません", "新学期アラカルト", "ribbon", "桜咲く頃には", "ハピネス", "bonbon chocolat", "ブルーシャワー", "イイじゃん"],
       displayName: "M!LK",
       bg: "linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%)",
       color: "#1e3a8a",
@@ -579,7 +590,9 @@
     {
       id: "hsj",
       coverFile: "hsj.jpg",
+      searchTerms: ["Hey! Say! JUMP", "Hey! Say! JUMP アルバム"],
       artistMatch: ["hey! say! jump", "hey!say!jump"],
+      titleSongs: ["ultra music power", "dreams come true", "your seed", "真夜中のシャドーボーイ", "瞳のスクリーン", "over", "magic power", "ウィークエンダー", "キミアトラクション", "真剣sunshine", "fantastic time", "white love", "マエヲムケ", "ファンファーレ!", "ネガティブファイター", "群青ランナウェイ", "dear my lover", "ウラオモテ", "encore"],
       displayName: "Hey! Say! JUMP",
       bg: "linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%)",
       color: "#991b1b",
@@ -590,124 +603,94 @@
     }
   ];
 
-  const CATALOG = {
+  // รายชื่อเพลงตั้งต้น (ทั้งเพลงในอัลบั้มและไตเติล) เพื่อให้มีเพลงเยอะทันทีแม้ยังไม่เสร็จจาก API
+  const BASE_SONGS = {
     snowman: [
-      { t: "D.D.", a: "D.D. / Imitation Rain", n: 1, title: true },
-      { t: "Crazy F-R-E-S-H Beat", a: "D.D. / Imitation Rain", n: 2, title: false },
-      { t: "KISSIN' MY LIPS", a: "KISSIN' MY LIPS / Stories", n: 1, title: true },
-      { t: "Stories", a: "KISSIN' MY LIPS / Stories", n: 2, title: true },
-      { t: "Grandeur", a: "Grandeur", n: 1, title: true },
-      { t: "Big Bang Sweet", a: "Grandeur", n: 2, title: false },
-      { t: "HELLO HELLO", a: "HELLO HELLO", n: 1, title: true },
-      { t: "YumYumYum ~SpicyGirl~", a: "HELLO HELLO", n: 2, title: false },
-      { t: "Secret Touch", a: "Snow Mania S1", n: 1, title: true },
-      { t: "EVOLUTION", a: "Snow Mania S1", n: 2, title: false },
-      { t: "Snow Man's Life is Wonderful", a: "Snow Mania S1", n: 3, title: false },
-      { t: "君の彼氏になりたい。", a: "Snow Mania S1", n: 4, title: false },
-      { t: "ブラザービート", a: "Snow Labo. S2", n: 1, title: true },
-      { t: "オレンジkiss", a: "Snow Labo. S2", n: 2, title: true },
-      { t: "JUICY", a: "Snow Labo. S2", n: 3, title: false },
-      { t: "Toxic Girl", a: "Snow Labo. S2", n: 4, title: false },
-      { t: "タペストリー", a: "i DO ME", n: 1, title: true },
-      { t: "W", a: "i DO ME", n: 2, title: true },
-      { t: "あいことば", a: "i DO ME", n: 3, title: false },
-      { t: "Bass Bon", a: "i DO ME", n: 4, title: false },
-      { t: "Dangerholic", a: "RAYS", n: 1, title: true },
-      { t: "LOVE TRIGGER", a: "RAYS", n: 2, title: true },
-      { t: "We'll go together", a: "RAYS", n: 3, title: true },
-      { t: "EMPIRE", a: "RAYS", n: 4, title: false },
-      { t: "BREAKOUT", a: "BREAKOUT / 君は僕のもの", n: 1, title: true },
-      { t: "君は僕のもの", a: "BREAKOUT / 君は僕のもの", n: 2, title: true }
+      { t: "Crazy F-R-E-S-H Beat", a: "D.D. / Imitation Rain", title: false },
+      { t: "Big Bang Sweet", a: "Grandeur", title: false },
+      { t: "YumYumYum ~SpicyGirl~", a: "HELLO HELLO", title: false },
+      { t: "EVOLUTION", a: "Snow Mania S1", title: false },
+      { t: "Snow Man's Life is Wonderful", a: "Snow Mania S1", title: false },
+      { t: "君の彼氏になりたい。", a: "Snow Mania S1", title: false },
+      { t: "P.M.G.", a: "Snow Mania S1", title: false },
+      { t: "360m", a: "Snow Mania S1", title: false },
+      { t: "JUICY", a: "Snow Labo. S2", title: false },
+      { t: "Toxic Girl", a: "Snow Labo. S2", title: false },
+      { t: "ブラザービート", a: "Snow Labo. S2", title: true },
+      { t: "オレンジkiss", a: "Snow Labo. S2", title: true },
+      { t: "あいことば", a: "i DO ME", title: false },
+      { t: "Bass Bon", a: "i DO ME", title: false },
+      { t: "Vroom Vroom Vroom", a: "i DO ME", title: false },
+      { t: "タペストリー", a: "i DO ME", title: true },
+      { t: "W", a: "i DO ME", title: true },
+      { t: "EMPIRE", a: "RAYS", title: false },
+      { t: "ONE", a: "RAYS", title: false },
+      { t: "LOVE TRIGGER", a: "RAYS", title: true },
+      { t: "We'll go together", a: "RAYS", title: true }
     ],
     naniwa: [
-      { t: "初心LOVE", a: "1st Love", n: 1, title: true },
-      { t: "NANIWA'n WAY", a: "1st Love", n: 2, title: false },
-      { t: "ダイヤモンドスマイル", a: "1st Love", n: 3, title: false },
-      { t: "関西アイニー", a: "1st Love", n: 4, title: false },
-      { t: "The Answer", a: "The Answer / サチアレ", n: 1, title: true },
-      { t: "サチアレ", a: "The Answer / サチアレ", n: 2, title: true },
-      { t: "ハッピーサプライズ", a: "POPMALL", n: 1, title: true },
-      { t: "Special Kiss", a: "POPMALL", n: 2, title: true },
-      { t: "POPPIN' HOPPIN' Lovin'", a: "POPMALL", n: 3, title: false },
-      { t: "LAI-LA-LA", a: "POPMALL", n: 4, title: false },
-      { t: "Make Up Day", a: "+Alpha", n: 1, title: true },
-      { t: "Missing", a: "+Alpha", n: 2, title: true },
-      { t: "コイスルヒカリ", a: "+Alpha", n: 3, title: true },
-      { t: "+Alpha", a: "+Alpha", n: 4, title: false },
-      { t: "恋やけどめ", a: "+Alpha", n: 5, title: false }
+      { t: "NANIWA'n WAY", a: "1st Love", title: false },
+      { t: "ダイヤモンドスマイル", a: "1st Love", title: false },
+      { t: "関西アイニー", a: "1st Love", title: false },
+      { t: "初心LOVE", a: "1st Love", title: true },
+      { t: "POPPIN' HOPPIN' Lovin'", a: "POPMALL", title: false },
+      { t: "LAI-LA-LA", a: "POPMALL", title: false },
+      { t: "ハッピーサプライズ", a: "POPMALL", title: true },
+      { t: "Special Kiss", a: "POPMALL", title: true },
+      { t: "+Alpha", a: "+Alpha", title: false },
+      { t: "恋やけどめ", a: "+Alpha", title: false },
+      { t: "Make Up Day", a: "+Alpha", title: true },
+      { t: "Missing", a: "+Alpha", title: true }
     ],
     sixtones: [
-      { t: "Imitation Rain", a: "1ST", n: 1, title: true },
-      { t: "NAVIGATOR", a: "1ST", n: 2, title: true },
-      { t: "Telephone", a: "1ST", n: 3, title: false },
-      { t: "NEW ERA", a: "CITY", n: 1, title: true },
-      { t: "僕が僕じゃないみたいだ", a: "CITY", n: 2, title: true },
-      { t: "マスカラ", a: "声", n: 1, title: true },
-      { t: "共鳴", a: "声", n: 2, title: true },
-      { t: "Good Luck!", a: "声", n: 3, title: true },
-      { t: "ふたり", a: "声", n: 4, title: true },
-      { t: "わたし", a: "THE VIBES", n: 1, title: true },
-      { t: "こっから", a: "THE VIBES", n: 2, title: true },
-      { t: "CREAK", a: "THE VIBES", n: 3, title: true },
-      { t: "ABARERO", a: "THE VIBES", n: 4, title: false },
-      { t: "音色", a: "GOLD", n: 1, title: true },
-      { t: "GONG", a: "GOLD", n: 2, title: false },
-      { t: "ここに帰ってきて", a: "GOLD", n: 3, title: false }
+      { t: "Telephone", a: "1ST", title: false },
+      { t: "RAM-PAM-PAM", a: "1ST", title: false },
+      { t: "Imitation Rain", a: "1ST", title: true },
+      { t: "NAVIGATOR", a: "1ST", title: true },
+      { t: "Strawberry Breakfast", a: "CITY", title: false },
+      { t: "NEW ERA", a: "CITY", title: true },
+      { t: "僕が僕じゃないみたいだ", a: "CITY", title: true },
+      { t: "マスカラ", a: "声", title: true },
+      { t: "共鳴", a: "声", title: true },
+      { t: "ABARERO", a: "THE VIBES", title: false },
+      { t: "こっから", a: "THE VIBES", title: true },
+      { t: "GONG", a: "GOLD", title: false },
+      { t: "ここに帰ってきて", a: "GOLD", title: false },
+      { t: "音色", a: "GOLD", title: true }
     ],
     kp: [
-      { t: "シンデレラガール", a: "King & Prince", n: 1, title: true },
-      { t: "Memorial", a: "King & Prince", n: 2, title: true },
-      { t: "High On Love!", a: "King & Prince", n: 3, title: false },
-      { t: "君を待ってる", a: "L&", n: 1, title: true },
-      { t: "koi-wazurai", a: "L&", n: 2, title: true },
-      { t: "&LOVE", a: "L&", n: 3, title: false },
-      { t: "Mazy Night", a: "Re:Sense", n: 1, title: true },
-      { t: "I promise", a: "Re:Sense", n: 2, title: true },
-      { t: "Magic Touch", a: "Re:Sense", n: 3, title: true },
-      { t: "Beating Hearts", a: "Re:Sense", n: 4, title: true },
-      { t: "ichiban", a: "Made in", n: 1, title: true },
-      { t: "ツキヨミ", a: "Made in", n: 2, title: true },
-      { t: "彩り", a: "Made in", n: 3, title: true },
-      { t: "Life goes on", a: "Made in", n: 4, title: true },
-      { t: "We are young", a: "Made in", n: 5, title: true },
-      { t: "なにもの", a: "ピース", n: 1, title: true },
-      { t: "愛し生きること", a: "ピース", n: 2, title: false },
-      { t: "halfmoon", a: "Re:ERA", n: 1, title: true },
-      { t: "moooove!!", a: "Re:ERA", n: 2, title: false }
+      { t: "High On Love!", a: "King & Prince", title: false },
+      { t: "シンデレラガール", a: "King & Prince", title: true },
+      { t: "&LOVE", a: "L&", title: false },
+      { t: "koi-wazurai", a: "L&", title: true },
+      { t: "Mazy Night", a: "Re:Sense", title: true },
+      { t: "Magic Touch", a: "Re:Sense", title: true },
+      { t: "ichiban", a: "Made in", title: true },
+      { t: "ツキヨミ", a: "Made in", title: true },
+      { t: "Life goes on", a: "Made in", title: true },
+      { t: "愛し生きること", a: "ピース", title: false },
+      { t: "なにもの", a: "ピース", title: true },
+      { t: "moooove!!", a: "Re:ERA", title: false },
+      { t: "halfmoon", a: "Re:ERA", title: true }
     ],
     milk: [
-      { t: "コーヒーが飲めません", a: "王道シングル", n: 1, title: true },
-      { t: "新学期アラカルト", a: "王道シングル", n: 2, title: true },
-      { t: "Ribbon", a: "Ribbon", n: 1, title: true },
-      { t: "桜咲く頃には", a: "Ribbon", n: 2, title: true },
-      { t: "サラブレッド御曹司", a: "Ribbon", n: 3, title: false },
-      { t: "ハピネス", a: "Jewel", n: 1, title: true },
-      { t: "bonbon chocolat", a: "Jewel", n: 2, title: true },
-      { t: "Kiss Plan", a: "Jewel", n: 3, title: false },
-      { t: "ブルーシャワー", a: "M!X", n: 1, title: true },
-      { t: "イイじゃん", a: "M!X", n: 2, title: true },
-      { t: "シアワセシェア", a: "M!X", n: 3, title: false }
+      { t: "サラブレッド御曹司", a: "Ribbon", title: false },
+      { t: "Ribbon", a: "Ribbon", title: true },
+      { t: "Kiss Plan", a: "Jewel", title: false },
+      { t: "bonbon chocolat", a: "Jewel", title: true },
+      { t: "シアワセシェア", a: "M!X", title: false },
+      { t: "イイじゃん", a: "M!X", title: true }
     ],
     hsj: [
-      { t: "Ultra Music Power", a: "JUMP NO. 1", n: 1, title: true },
-      { t: "Dreams come true", a: "JUMP NO. 1", n: 2, title: true },
-      { t: "Your Seed", a: "JUMP NO. 1", n: 3, title: true },
-      { t: "真夜中のシャドーボーイ", a: "JUMP WORLD", n: 1, title: true },
-      { t: "瞳のスクリーン", a: "JUMP WORLD", n: 2, title: true },
-      { t: "OVER", a: "smart", n: 1, title: true },
-      { t: "Magic Power", a: "smart", n: 2, title: true },
-      { t: "ウィークエンダー", a: "DEAR.", n: 1, title: true },
-      { t: "キミアトラクション", a: "DEAR.", n: 2, title: true },
-      { t: "真剣SUNSHINE", a: "DEAR.", n: 3, title: true },
-      { t: "Fantastic Time", a: "DEAR.", n: 4, title: true },
-      { t: "White Love", a: "SENSE or LOVE", n: 1, title: true },
-      { t: "マエヲムケ", a: "SENSE or LOVE", n: 2, title: true },
-      { t: "ファンファーレ!", a: "Fab! -Music speaks-", n: 1, title: true },
-      { t: "ネガティブファイター", a: "FILMUSIC!", n: 1, title: true },
-      { t: "群青ランナウェイ", a: "FILMUSIC!", n: 2, title: true },
-      { t: "DEAR MY LOVER", a: "PULL UP!", n: 1, title: true },
-      { t: "ウラオモテ", a: "PULL UP!", n: 2, title: true },
-      { t: "encore", a: "encore", n: 1, title: true }
+      { t: "Ultra Music Power", a: "JUMP NO. 1", title: true },
+      { t: "真夜中のシャドーボーイ", a: "JUMP WORLD", title: true },
+      { t: "ウィークエンダー", a: "DEAR.", title: true },
+      { t: "キミアトラクション", a: "DEAR.", title: true },
+      { t: "White Love", a: "SENSE or LOVE", title: true },
+      { t: "ファンファーレ!", a: "Fab! -Music speaks-", title: true },
+      { t: "群青ランナウェイ", a: "FILMUSIC!", title: true },
+      { t: "DEAR MY LOVER", a: "PULL UP!", title: true },
+      { t: "encore", a: "encore", title: true }
     ]
   };
 
@@ -890,7 +873,7 @@
   let activeGroup = GROUPS[0];
   let songs = [];
   let placements = {};
-  let filterMode = "ALL";
+  let filterMode = "ALBUM_ONLY";
   let pickedSong = null;
   let playingSongId = null;
 
@@ -919,9 +902,10 @@
   function openGroupGamePage(group) {
     stopAllAudio();
     activeGroup = group;
-    filterMode = "ALL";
+    filterMode = "ALBUM_ONLY";
     document.getElementById("search-input").value = "";
-    document.getElementById("btn-all").classList.add("active");
+    document.getElementById("btn-album-only").classList.add("active");
+    document.getElementById("btn-all").classList.remove("active");
     document.getElementById("btn-title").classList.remove("active");
 
     document.getElementById("page-select-group").classList.remove("active");
@@ -940,10 +924,10 @@
       card.className = "group-card";
       card.style.background = g.bg;
 
-      const uploadedUrl = g.coverFile ? `${REPO_RAW_BASE}${g.coverFile}` : "";
+      const imgUrl = `${SITE_BASE}${g.coverFile}`;
       const img = document.createElement("img");
       img.className = "uploaded-cover";
-      img.src = uploadedUrl;
+      img.src = imgUrl;
       img.alt = g.displayName;
       img.onerror = () => {
         img.remove();
@@ -969,19 +953,27 @@
     );
   }
 
+  function detectTitleTrack(trackName, collectionName, group) {
+    const lowTitle = String(trackName || "").trim().toLowerCase();
+    if (group.titleSongs.some(ts => lowTitle === ts || lowTitle.startsWith(ts + " "))) {
+      return true;
+    }
+    return false;
+  }
+
   async function loadSongsForGroup(group) {
     document.getElementById("current-group-banner").textContent = group.displayName;
     const pal = TIER_PALETTES[group.iconType];
+    const fallbackGroupCover = `${SITE_BASE}${group.coverFile}`;
 
-    const uniqueByTitle = new Map();
-    (CATALOG[group.id] || []).forEach((item, idx) => {
+    const songMap = new Map();
+    (BASE_SONGS[group.id] || []).forEach((item, idx) => {
       const key = item.t.trim().toLowerCase();
-      if (!uniqueByTitle.has(key)) {
-        uniqueByTitle.set(key, {
-          id: `${group.id}-${idx}`,
+      if (!songMap.has(key)) {
+        songMap.set(key, {
+          id: `${group.id}-base-${idx}`,
           trackName: item.t,
           collectionName: item.a,
-          trackNumber: item.n || idx + 1,
           isTitle: Boolean(item.title),
           cover: makeCoverSVG(item.t, item.a, pal.S.main, pal.C.main, "#ffffff"),
           previewUrl: ""
@@ -989,49 +981,80 @@
       }
     });
 
-    songs = Array.from(uniqueByTitle.values());
+    songs = Array.from(songMap.values());
     placements = {};
     songs.forEach(s => { placements[s.id] = "POOL"; });
     updateFilterCounts();
     renderBoard();
 
+    // ดึงเพลงในอัลบั้มและไตเติลจาก iTunes Search API สโตร์ญี่ปุ่น (limit=200)
     try {
-      const res = await fetch(
-        `https://itunes.apple.com/search?term=${encodeURIComponent(group.displayName)}&country=JP&entity=song&limit=100`
-      );
-      if (!res.ok) return;
-      const data = await res.json();
-      const validTracks = (data.results || []).filter(r =>
+      const collected = [];
+      for (const term of group.searchTerms) {
+        const res = await fetch(
+          `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=200`
+        );
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json.results)) collected.push(...json.results);
+        }
+      }
+
+      const filtered = collected.filter(r =>
         r.trackName &&
-        r.artworkUrl100 &&
         isExactTargetArtist(r.artistName, group) &&
-        !/karaoke|instrumental|off vocal|voice|commentary/i.test(r.trackName)
+        !/karaoke|instrumental|off vocal|voice|commentary|medley|remix|live|acoustic/i.test(r.trackName)
       );
 
-      validTracks.forEach(r => {
+      filtered.forEach((r, i) => {
         const key = r.trackName.trim().toLowerCase();
-        const match = songs.find(s => s.trackName.trim().toLowerCase() === key);
-        if (match) {
-          match.cover = r.artworkUrl100.replace("100x100", "300x300");
-          if (r.previewUrl) match.previewUrl = r.previewUrl;
+        const coverUrl = r.artworkUrl100
+          ? r.artworkUrl100.replace("100x100", "300x300")
+          : fallbackGroupCover;
+        const albumName = r.collectionName || group.displayName;
+        const isTitle = detectTitleTrack(r.trackName, albumName, group);
+
+        if (songMap.has(key)) {
+          const existing = songMap.get(key);
+          if (r.artworkUrl100) existing.cover = coverUrl;
+          if (r.previewUrl && !existing.previewUrl) existing.previewUrl = r.previewUrl;
+          if (!existing.collectionName && albumName) existing.collectionName = albumName;
+          if (isTitle) existing.isTitle = true;
+        } else {
+          songMap.set(key, {
+            id: `${group.id}-api-${r.trackId || i}`,
+            trackName: r.trackName,
+            collectionName: albumName,
+            isTitle,
+            cover: coverUrl,
+            previewUrl: r.previewUrl || ""
+          });
         }
       });
 
+      songs = Array.from(songMap.values());
+      placements = {};
+      songs.forEach(s => { placements[s.id] = "POOL"; });
+      updateFilterCounts();
       renderBoard();
     } catch (_) {
-      // ใช้ข้อมูลตั้งต้นต่อได้ทันที
+      // ใช้รายการที่มีต่อได้ทันที
     }
   }
 
   function updateFilterCounts() {
-    const total = songs.length;
-    const titleTotal = songs.filter(s => s.isTitle).length;
-    document.getElementById("btn-all").textContent = `ทุกเพลง (${total})`;
-    document.getElementById("btn-title").textContent = `เพลงไตเติล (${titleTotal})`;
+    const allCount = songs.length;
+    const albumOnlyCount = songs.filter(s => !s.isTitle).length;
+    const titleCount = songs.filter(s => s.isTitle).length;
+
+    document.getElementById("btn-album-only").textContent = `เพลงในบั้ม (ไม่ใช่ไตเติล) (${albumOnlyCount})`;
+    document.getElementById("btn-all").textContent = `ทุกเพลง (${allCount})`;
+    document.getElementById("btn-title").textContent = `เพลงไตเติล (${titleCount})`;
   }
 
   function setFilterMode(mode) {
     filterMode = mode;
+    document.getElementById("btn-album-only").classList.toggle("active", mode === "ALBUM_ONLY");
     document.getElementById("btn-all").classList.toggle("active", mode === "ALL");
     document.getElementById("btn-title").classList.toggle("active", mode === "TITLE");
     applyGroupTheme(activeGroup);
@@ -1070,6 +1093,7 @@
     const pal = TIER_PALETTES[activeGroup.iconType];
 
     songs.forEach(song => {
+      if (filterMode === "ALBUM_ONLY" && song.isTitle) return;
       if (filterMode === "TITLE" && !song.isTitle) return;
 
       const zone = placements[song.id] || "POOL";
