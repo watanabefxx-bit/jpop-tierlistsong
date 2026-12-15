@@ -9,11 +9,11 @@
   <style>
     :root {
       --bg-page: #ffffff;
-      --bg-tier: #eef6ff;
+      --bg-tier: #fff3e8;
       --text-main: #0f172a;
       --text-sub: #475569;
-      --primary: #1d4ed8;
-      --border-soft: #dbeafe;
+      --primary: #ea580c;
+      --border-soft: #fed7aa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,11 +21,11 @@
       font-family: 'Noto Sans Thai', 'Noto Sans JP', sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
-      padding-bottom: 64px;
+      padding-bottom: 180px;
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 24px 16px;
     }
@@ -112,7 +112,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .back-btn {
       display: inline-flex;
@@ -149,7 +149,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .filter-pills {
@@ -160,18 +160,18 @@
     .pill-btn {
       background: #ffffff;
       color: var(--primary);
-      border: 2px solid #bfdbfe;
+      border: 2px solid #fdba74;
       border-radius: 999px;
       padding: 8px 15px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
       transition: 0.15s;
     }
     .pill-btn:not(.active) {
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.72);
       border-color: transparent;
     }
 
@@ -188,7 +188,7 @@
       background: #ffffff;
       font-size: 0.85rem;
       font-family: inherit;
-      width: 190px;
+      width: 185px;
     }
     .btn-soft {
       padding: 8px 14px;
@@ -205,22 +205,27 @@
     .btn-reset { background: #fee2e2; color: #b91c1c; }
     .btn-reset:hover { background: #fecaca; }
 
+    /* กระดานเรียงต่อกันลงมาเป็นชั้นๆ แบบรูปแรก */
     #capture-box {
       background: var(--bg-tier);
-      padding: 12px;
-      border-radius: 20px;
+      padding: 14px;
+      border-radius: 22px;
       transition: background 0.25s ease;
     }
     .capture-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 8px 10px;
-      font-weight: 800;
+      padding: 2px 6px 12px;
+      font-weight: 900;
       color: #0f172a;
-      font-size: 1rem;
+      font-size: 1.25rem;
     }
-    .capture-title small { font-weight: 600; color: #64748b; font-size: 0.78rem; }
+    .capture-title small {
+      font-weight: 700;
+      color: #475569;
+      font-size: 0.8rem;
+    }
 
     .tier-card-row {
       display: flex;
@@ -229,19 +234,21 @@
       border-radius: 18px;
       padding: 12px 14px;
       margin-bottom: 12px;
-      min-height: 112px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      border: 1px solid #e2e8f0;
+      min-height: 124px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.07);
     }
     .tier-card-row:last-child { margin-bottom: 0; }
 
     .cat-badge-wrap {
-      width: 96px;
-      min-width: 96px;
+      width: 92px;
+      min-width: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-right: 12px;
+      border-right: 1px solid #f1f5f9;
+      padding-right: 8px;
     }
 
     .tier-dropzone {
@@ -250,8 +257,8 @@
       flex-wrap: wrap;
       gap: 8px;
       align-content: flex-start;
-      min-height: 86px;
-      padding: 4px;
+      min-height: 96px;
+      padding: 2px;
       border-radius: 12px;
       transition: background 0.15s;
     }
@@ -260,46 +267,49 @@
       outline: 2px dashed #64748b;
     }
 
+    /* การ์ดเพลงแบบปกสี่เหลี่ยม + ป้ายชื่อด้านล่าง */
     .song-tile {
-      width: 106px;
-      background: #f8fafc;
-      border-radius: 12px;
+      width: 96px;
+      background: #ffffff;
+      border-radius: 10px;
       overflow: hidden;
-      cursor: grab;
+      cursor: pointer;
       border: 1px solid #e2e8f0;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
       user-select: none;
       flex-shrink: 0;
       position: relative;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
     .song-tile:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
     }
     .song-tile:active { cursor: grabbing; }
+
     .song-cover-wrap {
       position: relative;
-      width: 106px;
-      height: 86px;
+      width: 96px;
+      height: 82px;
       background: #e2e8f0;
     }
     .song-cover-wrap img {
-      width: 106px;
-      height: 86px;
+      width: 96px;
+      height: 82px;
       object-fit: cover;
       display: block;
     }
     .mini-play-btn {
       position: absolute;
-      right: 5px;
-      bottom: 5px;
-      width: 26px;
-      height: 26px;
+      right: 4px;
+      bottom: 4px;
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
       border: 2px solid #ffffff;
       background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -309,22 +319,20 @@
     .mini-play-btn.playing {
       background: #ef4444;
     }
+
     .song-tile .title-box {
-      padding: 6px 5px;
-      font-size: 0.73rem;
+      padding: 5px 4px;
+      font-size: 0.7rem;
       font-weight: 800;
-      line-height: 1.2;
-      color: #0f172a;
+      line-height: 1.18;
+      color: #ffffff;
+      background: #1e3a8a;
       text-align: center;
-      min-height: 42px;
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       word-break: break-word;
-    }
-    .song-tile.title-track .title-box {
-      background: #2563eb;
-      color: #ffffff;
     }
 
     .pool-card {
@@ -364,57 +372,172 @@
       border-radius: 999px;
     }
 
-    .modal-bg {
+    /* แถบฟังเพลงและเลือกระดับแบบรูปสอง (ติดด้านล่างจอเมื่อกดเลือกเพลง) */
+    .player-dock {
       position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 220;
+      background: #ffffff;
+      border-top: 3px solid #fdba74;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.14);
+      padding: 14px 18px 18px;
       display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 16px;
     }
-    .modal-box {
-      background: #fff;
-      border-radius: 20px;
-      max-width: 370px;
-      width: 100%;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+    .player-dock.show {
+      display: block;
+      animation: slideUp 0.2s ease;
     }
-    .modal-box img {
-      width: 140px;
-      height: 140px;
-      border-radius: 14px;
-      object-fit: cover;
-      margin-bottom: 10px;
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
     }
-    .modal-box h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .modal-box p { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 10px; }
-    .audio-hint {
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-bottom: 8px;
-      min-height: 18px;
+
+    .dock-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
     }
-    audio { width: 100%; height: 36px; margin-bottom: 12px; }
-    .modal-tiers {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .modal-tier-btn {
-      padding: 9px 0;
-      border-radius: 10px;
-      border: 2px solid #cbd5e1;
+    .dock-close-btn {
+      position: absolute;
+      top: -2px;
+      right: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      color: #0f172a;
     }
+    .dock-close-btn:hover { background: #f1f5f9; }
+
+    .dock-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 36px;
+    }
+    .dock-cover-card {
+      width: 86px;
+      min-width: 86px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
+    }
+    .dock-cover-card img {
+      width: 86px;
+      height: 72px;
+      object-fit: cover;
+      display: block;
+    }
+    .dock-cover-label {
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 900;
+      font-style: italic;
+      padding: 4px 5px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .dock-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .dock-album {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .dock-play-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #231208;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dock-apple-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #334155;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .dock-status {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* ปุ่มเลือกระดับ S A B C D ด้านล่างในแถบฟังเพลง ใช้ไอคอน/รูปทรงเดียวกับแต่ละวง */
+    .dock-tiers-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+    }
+    .dock-tier-icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 12px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-tier-icon-btn:hover {
+      transform: translateY(-3px) scale(1.06);
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.16));
+    }
+    .dock-pool-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dock-pool-btn:hover { background: #e2e8f0; }
   </style>
 </head>
 <body>
@@ -454,7 +577,7 @@
 
       <div id="capture-box">
         <div class="capture-title">
-          <span id="current-group-banner">Snow Man</span>
+          <span id="current-group-banner">Snow Man Tier List</span>
           <small id="load-status-label">กำลังดึงรายชื่อเพลงจากสโตร์ญี่ปุ่น...</small>
         </div>
 
@@ -482,7 +605,7 @@
 
       <div class="pool-card">
         <div class="pool-header">
-          <span>เหลือ <span id="remaining-count">0</span> เพลง แตะ หรือกดค้างแล้วลาก</span>
+          <span>เหลือ <span id="remaining-count">0</span> เพลง แตะเพื่อฟังเพลงและเลือกระดับ หรือกดค้างแล้วลาก</span>
         </div>
         <div class="pool-scroll-row" data-tier="POOL" id="pool-row"></div>
       </div>
@@ -490,28 +613,36 @@
   </div>
 </div>
 
-<div class="modal-bg" id="modal-bg" onclick="closeModal()">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <img id="m-cover" src="" alt="cover" crossorigin="anonymous" />
-    <h3 id="m-title"></h3>
-    <p id="m-album"></p>
-    <div class="audio-hint" id="m-audio-hint"></div>
-    <audio id="m-audio" controls></audio>
-    <div class="modal-tiers">
-      <button class="modal-tier-btn" onclick="placeSong('S')">S</button>
-      <button class="modal-tier-btn" onclick="placeSong('A')">A</button>
-      <button class="modal-tier-btn" onclick="placeSong('B')">B</button>
-      <button class="modal-tier-btn" onclick="placeSong('C')">C</button>
-      <button class="modal-tier-btn" onclick="placeSong('D')">D</button>
+<!-- แถบฟังเพลง + เลือกระดับแบบรูปสอง ใช้ไอคอนเดียวกับแต่ละวง -->
+<div class="player-dock" id="player-dock">
+  <div class="dock-inner">
+    <button type="button" class="dock-close-btn" onclick="closePlayerDock()" title="ปิด">✕</button>
+
+    <div class="dock-top">
+      <div class="dock-cover-card">
+        <img id="dock-cover" src="" alt="cover" crossorigin="anonymous" />
+        <div class="dock-cover-label" id="dock-cover-label">Song</div>
+      </div>
+
+      <div class="dock-meta">
+        <div class="dock-title" id="dock-title">ชื่อเพลง</div>
+        <div class="dock-album" id="dock-album">ชื่ออัลบั้ม</div>
+        <div class="dock-controls">
+          <button type="button" class="dock-play-pill" id="dock-play-btn" onclick="toggleDockAudio()">
+            <span id="dock-play-icon">▶</span>
+            <span id="dock-play-text">ฟัง</span>
+          </button>
+          <a id="dock-apple-link" class="dock-apple-link" href="https://music.apple.com/jp" target="_blank" rel="noopener noreferrer">เปิดใน Apple Music</a>
+        </div>
+        <div class="dock-status" id="dock-status"></div>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;justify-content:center;">
-      <button class="btn-soft btn-reset" onclick="placeSong('POOL')">นำกลับคลัง</button>
-      <button class="btn-soft" style="background:#e2e8f0;color:#0f172a;" onclick="closeModal()">ปิด</button>
-    </div>
+
+    <div class="dock-tiers-row" id="dock-tiers-row"></div>
   </div>
 </div>
 
-<audio id="quick-audio"></audio>
+<audio id="dock-audio"></audio>
 
 <script>
   const SITE_BASE = "https://watanabefxx-bit.github.io/jpop-tierlistsong/";
@@ -527,7 +658,7 @@
       bg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)",
       color: "#0369a1",
       fontSize: "1.22rem",
-      workspaceBg: "#eef8ff",
+      workspaceBg: "#fff3e8",
       accent: "#0284c7",
       iconType: "snowman"
     },
@@ -541,7 +672,7 @@
       bg: "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)",
       color: "#be185d",
       fontSize: "1.28rem",
-      workspaceBg: "#fff1f7",
+      workspaceBg: "#fff3e8",
       accent: "#db2777",
       iconType: "pet"
     },
@@ -555,7 +686,7 @@
       bg: "linear-gradient(135deg, #18181b 0%, #3f3f46 100%)",
       color: "#ffffff",
       fontSize: "1.18rem",
-      workspaceBg: "#f4f4f5",
+      workspaceBg: "#fff3e8",
       accent: "#18181b",
       iconType: "heart"
     },
@@ -569,7 +700,7 @@
       bg: "linear-gradient(135deg, #fef9c3 0%, #fde047 100%)",
       color: "#854d0e",
       fontSize: "1.08rem",
-      workspaceBg: "#fffbeb",
+      workspaceBg: "#fff3e8",
       accent: "#ca8a04",
       iconType: "crown"
     },
@@ -583,7 +714,7 @@
       bg: "linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%)",
       color: "#1e3a8a",
       fontSize: "1.42rem",
-      workspaceBg: "#eff6ff",
+      workspaceBg: "#fff3e8",
       accent: "#1d4ed8",
       iconType: "milk"
     },
@@ -597,7 +728,7 @@
       bg: "linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%)",
       color: "#991b1b",
       fontSize: "1.06rem",
-      workspaceBg: "#fff5f5",
+      workspaceBg: "#fff3e8",
       accent: "#dc2626",
       iconType: "flower"
     }
@@ -667,9 +798,9 @@
     }
   };
 
-  function renderDogSVG(tier, c) {
+  function renderDogSVG(tier, c, size = 76) {
     return `
-      <svg width="84" height="72" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
+      <svg width="${size}" height="${Math.round(size * 0.85)}" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="22" cy="36" rx="11" ry="19" transform="rotate(16 22 36)" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6"/>
         <ellipse cx="82" cy="36" rx="11" ry="19" transform="rotate(-16 82 36)" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6"/>
         <ellipse cx="52" cy="50" rx="31" ry="26" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.6"/>
@@ -678,9 +809,9 @@
     `;
   }
 
-  function renderCatSVG(tier, c) {
+  function renderCatSVG(tier, c, size = 76) {
     return `
-      <svg width="84" height="72" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
+      <svg width="${size}" height="${Math.round(size * 0.85)}" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
         <polygon points="24,38 20,11 44,26" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
         <polygon points="80,38 84,11 60,26" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
         <line x1="6" y1="46" x2="22" y2="49" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
@@ -693,10 +824,11 @@
     `;
   }
 
-  function buildBadgeSVG(iconType, tier, c) {
+  function buildBadgeSVG(iconType, tier, c, size = 76) {
+    const h = Math.round(size * 0.88);
     if (iconType === "snowman") {
       return `
-        <svg width="84" height="74" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${size}" height="${h}" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
           <rect x="33" y="4" width="34" height="8" rx="4" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
           <rect x="38" y="11" width="24" height="10" rx="3" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.5"/>
           <circle cx="50" cy="31" r="13" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.5"/>
@@ -710,11 +842,11 @@
       `;
     }
     if (iconType === "pet") {
-      return (tier === "S" || tier === "B" || tier === "D") ? renderDogSVG(tier, c) : renderCatSVG(tier, c);
+      return (tier === "S" || tier === "B" || tier === "D") ? renderDogSVG(tier, c, size) : renderCatSVG(tier, c, size);
     }
     if (iconType === "heart") {
       return `
-        <svg width="82" height="72" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${size}" height="${h}" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 78 C50 78 12 52 12 27 C12 15 22 8 33 8 C41 8 47 13 50 19 C53 13 59 8 67 8 C78 8 88 15 88 27 C88 52 50 78 50 78 Z"
                 fill="${c.main}" stroke="${c.stroke}" stroke-width="3.5" stroke-linejoin="round"/>
           <text x="50" y="47" text-anchor="middle" fill="${c.text}" font-size="25" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
@@ -723,7 +855,7 @@
     }
     if (iconType === "crown") {
       return `
-        <svg width="84" height="72" viewBox="0 0 100 84" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${size}" height="${h}" viewBox="0 0 100 84" xmlns="http://www.w3.org/2000/svg">
           <polygon points="14,66 10,24 33,42 50,14 67,42 90,24 86,66"
                    fill="${c.main}" stroke="${c.stroke}" stroke-width="3" stroke-linejoin="round"/>
           <rect x="14" y="64" width="72" height="10" rx="5" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.5"/>
@@ -734,7 +866,7 @@
     }
     if (iconType === "milk") {
       return `
-        <svg width="78" height="74" viewBox="0 0 92 88" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${size}" height="${h}" viewBox="0 0 92 88" xmlns="http://www.w3.org/2000/svg">
           <polygon points="24,24 34,8 58,8 68,24" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.8" stroke-linejoin="round"/>
           <rect x="22" y="24" width="48" height="54" rx="7" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.8"/>
           <rect x="26" y="34" width="40" height="32" rx="4" fill="${c.soft}"/>
@@ -743,7 +875,7 @@
       `;
     }
     return `
-      <svg width="82" height="74" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
+      <svg width="${size}" height="${h}" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
         <circle cx="50" cy="18" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
         <circle cx="76" cy="35" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
         <circle cx="66" cy="65" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
@@ -774,42 +906,143 @@
       document.getElementById(`badge-${tier}`).innerHTML = buildBadgeSVG(
         group.iconType,
         tier,
-        palette[tier]
+        palette[tier],
+        78
       );
     });
+
+    const dockTiersRow = document.getElementById("dock-tiers-row");
+    dockTiersRow.innerHTML = "";
+    ["S", "A", "B", "C", "D"].forEach(tier => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dock-tier-icon-btn";
+      btn.title = `จัดลงระดับ ${tier}`;
+      btn.innerHTML = buildBadgeSVG(group.iconType, tier, palette[tier], 56);
+      btn.onclick = () => assignActiveSongToTier(tier);
+      dockTiersRow.appendChild(btn);
+    });
+
+    const poolBtn = document.createElement("button");
+    poolBtn.type = "button";
+    poolBtn.className = "dock-pool-btn";
+    poolBtn.textContent = "นำกลับคลัง";
+    poolBtn.onclick = () => assignActiveSongToTier("POOL");
+    dockTiersRow.appendChild(poolBtn);
   }
 
   let activeGroup = GROUPS[0];
   let songs = [];
   let placements = {};
   let filterMode = "ALBUM_ONLY";
-  let pickedSong = null;
+  let currentDockSong = null;
   let playingSongId = null;
 
-  const quickAudio = document.getElementById("quick-audio");
-  quickAudio.addEventListener("ended", () => {
+  const dockAudio = document.getElementById("dock-audio");
+  dockAudio.addEventListener("ended", () => {
     playingSongId = null;
+    syncDockPlayButton();
     renderBoard();
   });
 
-  function stopAllAudio() {
-    quickAudio.pause();
-    quickAudio.currentTime = 0;
+  function syncDockPlayButton() {
+    const isPlaying = currentDockSong && playingSongId === currentDockSong.id && !dockAudio.paused;
+    document.getElementById("dock-play-icon").textContent = isPlaying ? "■" : "▶";
+    document.getElementById("dock-play-text").textContent = isPlaying ? "หยุด" : "ฟัง";
+  }
+
+  function stopDockAudio() {
+    dockAudio.pause();
+    dockAudio.currentTime = 0;
     playingSongId = null;
-    const mAudio = document.getElementById("m-audio");
-    mAudio.pause();
-    mAudio.currentTime = 0;
+    syncDockPlayButton();
+  }
+
+  function closePlayerDock() {
+    stopDockAudio();
+    currentDockSong = null;
+    document.getElementById("player-dock").classList.remove("show");
+    renderBoard();
+  }
+
+  function openSongInDock(song, autoPlay = true) {
+    currentDockSong = song;
+    document.getElementById("player-dock").classList.add("show");
+    document.getElementById("dock-cover").src = song.cover;
+    document.getElementById("dock-cover-label").textContent = song.trackName;
+    document.getElementById("dock-title").textContent = song.trackName;
+
+    const yearText = song.releaseYear ? ` (${song.releaseYear})` : "";
+    document.getElementById("dock-album").textContent = `${song.collectionName || activeGroup.displayName}${yearText}`;
+
+    const appleLink = document.getElementById("dock-apple-link");
+    appleLink.href = song.trackViewUrl || `https://music.apple.com/jp/search?term=${encodeURIComponent(song.trackName + " " + activeGroup.displayName)}`;
+
+    const statusEl = document.getElementById("dock-status");
+    if (song.previewUrl) {
+      dockAudio.src = song.previewUrl;
+      statusEl.textContent = "ตัวอย่างเสียง 30 วินาทีจาก Apple Music / iTunes JP";
+      if (autoPlay) {
+        dockAudio.play().then(() => {
+          playingSongId = song.id;
+          syncDockPlayButton();
+          renderBoard();
+        }).catch(() => {
+          playingSongId = null;
+          syncDockPlayButton();
+        });
+      } else {
+        syncDockPlayButton();
+      }
+    } else {
+      dockAudio.pause();
+      dockAudio.removeAttribute("src");
+      playingSongId = null;
+      statusEl.textContent = "เพลงนี้ไม่มีไฟล์พรีวิวในระบบ — กดลิงก์เปิดใน Apple Music หรือจิ้มเลือกระดับ S–D ด้านล่างได้เลย";
+      syncDockPlayButton();
+    }
+    renderBoard();
+  }
+
+  function toggleDockAudio() {
+    if (!currentDockSong) return;
+    if (!currentDockSong.previewUrl) {
+      document.getElementById("dock-status").textContent = "เพลงนี้ไม่มีไฟล์พรีวิวในระบบ ลองกดเปิดใน Apple Music ได้เลยครับ";
+      return;
+    }
+
+    if (!dockAudio.paused && playingSongId === currentDockSong.id) {
+      dockAudio.pause();
+      playingSongId = null;
+      syncDockPlayButton();
+      renderBoard();
+      return;
+    }
+
+    dockAudio.src = currentDockSong.previewUrl;
+    dockAudio.play().then(() => {
+      playingSongId = currentDockSong.id;
+      syncDockPlayButton();
+      renderBoard();
+    }).catch(() => {});
+  }
+
+  function assignActiveSongToTier(tier) {
+    if (!currentDockSong) return;
+    placements[currentDockSong.id] = tier;
+    renderBoard();
+    closePlayerDock();
   }
 
   function goToGroupSelectPage() {
-    stopAllAudio();
+    closePlayerDock();
     document.getElementById("page-tier-game").classList.remove("active");
     document.getElementById("page-select-group").classList.add("active");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function openGroupGamePage(group) {
-    stopAllAudio();
+    closePlayerDock();
     activeGroup = group;
     filterMode = "ALBUM_ONLY";
     document.getElementById("search-input").value = "";
@@ -866,9 +1099,9 @@
   }
 
   async function loadSongsFromAppleStore(group) {
-    document.getElementById("current-group-banner").textContent = group.displayName;
+    document.getElementById("current-group-banner").textContent = `${group.displayName} Tier List`;
     const statusEl = document.getElementById("load-status-label");
-    statusEl.textContent = "กำลังดึงอัลบั้มและเพลงจาก Apple Music / iTunes JP...";
+    statusEl.textContent = "กำลังดึงอัลบั้มและเพลงจากสโตร์ญี่ปุ่น...";
 
     songs = [];
     placements = {};
@@ -883,18 +1116,21 @@
       if (/karaoke|instrumental|off vocal|voice|commentary|medley|remix|live|acoustic|ダイジェスト|digest/i.test(r.trackName)) {
         return;
       }
-      const key = `${r.trackName.trim().toLowerCase()}__${String(r.collectionName || "").trim().toLowerCase()}`;
       const simpleKey = r.trackName.trim().toLowerCase();
-      if (songMap.has(key) || songMap.has(simpleKey)) return;
+      if (songMap.has(simpleKey)) return;
 
       const coverUrl = r.artworkUrl100
         ? r.artworkUrl100.replace("100x100", "300x300")
         : `${SITE_BASE}${group.coverFile}`;
 
+      const year = r.releaseDate ? String(r.releaseDate).slice(0, 4) : "";
+
       songMap.set(simpleKey, {
         id: `${group.id}-${r.trackId || Math.random().toString(36).slice(2, 8)}`,
         trackName: r.trackName,
         collectionName: r.collectionName || "",
+        releaseYear: year,
+        trackViewUrl: r.trackViewUrl || "",
         isTitle: detectTitleTrack(r.trackName, group),
         cover: coverUrl,
         previewUrl: r.previewUrl || ""
@@ -902,7 +1138,6 @@
     }
 
     try {
-      // 1. ค้นหาทั้งเพลงและอัลบั้มจากสโตร์ญี่ปุ่น (country=JP)
       for (const term of group.searchTerms) {
         const [songRes, albumRes] = await Promise.all([
           fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=200`),
@@ -934,7 +1169,6 @@
         renderBoard();
       }
 
-      // 2. ดึงรายชื่อเพลงทั้งหมดในแต่ละอัลบั้มที่เจอ (สูงสุด 25 อัลบั้มแรก)
       const targetAlbums = Array.from(albumIds).slice(0, 25);
       statusEl.textContent = `กำลังดึงเพลงในอัลบั้ม (${targetAlbums.length} อัลบั้ม)...`;
 
@@ -958,9 +1192,9 @@
       songs.forEach(s => { if (!placements[s.id]) placements[s.id] = "POOL"; });
       updateFilterCounts();
       renderBoard();
-      statusEl.textContent = `ดึงมาแล้ว ${songs.length} เพลงจากสโตร์ญี่ปุ่น`;
+      statusEl.textContent = `ดึงมาแล้ว ${songs.length} เพลง`;
     } catch (_) {
-      statusEl.textContent = "เชื่อมต่อสโตร์ไม่สำเร็จ กรุณารีเฟรชหน้าใหม่อีกครั้ง";
+      statusEl.textContent = "เชื่อมต่อสโตร์ไม่สำเร็จ ลองรีเฟรชใหม่อีกครั้ง";
     }
   }
 
@@ -985,22 +1219,7 @@
 
   function toggleQuickPreview(event, song) {
     event.stopPropagation();
-    if (!song.previewUrl) {
-      openSongModal(song);
-      return;
-    }
-
-    if (playingSongId === song.id) {
-      quickAudio.pause();
-      playingSongId = null;
-      renderBoard();
-      return;
-    }
-
-    quickAudio.src = song.previewUrl;
-    quickAudio.play().catch(() => {});
-    playingSongId = song.id;
-    renderBoard();
+    openSongInDock(song, true);
   }
 
   function renderBoard() {
@@ -1031,7 +1250,7 @@
       tile.draggable = true;
       tile.dataset.songId = song.id;
 
-      const isPlaying = playingSongId === song.id;
+      const isPlaying = playingSongId === song.id && !dockAudio.paused;
       const fallbackArt = makeCoverSVG(song.trackName, song.collectionName, pal.S.main, pal.C.main, "#ffffff");
 
       tile.innerHTML = `
@@ -1042,8 +1261,14 @@
         <div class="title-box" title="${song.trackName} (${song.collectionName})">${song.trackName}</div>
       `;
 
-      if (song.isTitle) {
-        tile.querySelector(".title-box").style.background = activeGroup.accent;
+      const titleBox = tile.querySelector(".title-box");
+      if (zone !== "POOL" && TIER_PALETTES[activeGroup.iconType][zone]) {
+        const tierCol = TIER_PALETTES[activeGroup.iconType][zone];
+        titleBox.style.background = tierCol.main;
+        titleBox.style.color = tierCol.text;
+      } else {
+        titleBox.style.background = "#1e3a8a";
+        titleBox.style.color = "#ffffff";
       }
 
       const playBtn = tile.querySelector(".mini-play-btn");
@@ -1053,7 +1278,7 @@
         e.dataTransfer.setData("text/plain", String(song.id));
       });
 
-      tile.addEventListener("click", () => openSongModal(song));
+      tile.addEventListener("click", () => openSongInDock(song, false));
 
       if (zone === "POOL") {
         poolEl.appendChild(tile);
@@ -1088,47 +1313,8 @@
     });
   }
 
-  function openSongModal(song) {
-    quickAudio.pause();
-    playingSongId = null;
-    renderBoard();
-
-    pickedSong = song;
-    document.getElementById("m-cover").src = song.cover;
-    document.getElementById("m-title").textContent = song.trackName;
-    document.getElementById("m-album").textContent = song.collectionName || "";
-
-    const audio = document.getElementById("m-audio");
-    const hint = document.getElementById("m-audio-hint");
-
-    if (song.previewUrl) {
-      audio.src = song.previewUrl;
-      audio.style.display = "block";
-      hint.textContent = "กด ▶ บนแถบเสียงเพื่อฟังตัวอย่างเพลง";
-    } else {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.style.display = "none";
-      hint.textContent = "เพลงนี้ไม่มีไฟล์พรีวิวในระบบสตรีมมิง (เลือกจัดอันดับ S–D ได้เลย)";
-    }
-    document.getElementById("modal-bg").style.display = "flex";
-  }
-
-  function closeModal() {
-    const audio = document.getElementById("m-audio");
-    audio.pause();
-    document.getElementById("modal-bg").style.display = "none";
-  }
-
-  function placeSong(tier) {
-    if (!pickedSong) return;
-    placements[pickedSong.id] = tier;
-    closeModal();
-    renderBoard();
-  }
-
   function resetAll() {
-    stopAllAudio();
+    closePlayerDock();
     songs.forEach(s => { placements[s.id] = "POOL"; });
     renderBoard();
   }
