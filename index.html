@@ -135,6 +135,7 @@
       border-radius: 22px;
       padding: 14px;
       border: 1px solid var(--border-soft);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .top-bar {
@@ -201,11 +202,11 @@
     .btn-reset { background: #fee2e2; color: #b91c1c; }
     .btn-reset:hover { background: #fecaca; }
 
-    /* กระดานเรียงต่อกันลงมาเป็นชั้นๆ */
     #capture-box {
       background: var(--bg-tier);
       padding: 12px;
       border-radius: 20px;
+      transition: background 0.25s ease;
     }
     .capture-title {
       display: flex;
@@ -362,7 +363,6 @@
       padding-bottom: 8px;
     }
 
-    /* แถบฟังเพลง + เลือกระดับด้านล่าง */
     .player-dock {
       position: fixed;
       left: 0;
@@ -518,7 +518,6 @@
       font-family: inherit;
     }
 
-    /* โมดอลแสดงรูป Tier List ที่สร้างเสร็จแล้วพร้อมปุ่มดาวน์โหลดเข้าเครื่อง */
     .export-modal-bg {
       position: fixed;
       inset: 0;
@@ -735,7 +734,9 @@
       bg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)",
       color: "#0369a1",
       fontSize: "1.22rem",
-      workspaceBg: "#fff3e8",
+      workspaceBg: "#e0f2fe",
+      exportBg: "#bae6fd",
+      exportTitleColor: "#0c4a6e",
       accent: "#0284c7",
       iconType: "snowman"
     },
@@ -749,7 +750,9 @@
       bg: "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)",
       color: "#be185d",
       fontSize: "1.28rem",
-      workspaceBg: "#fff3e8",
+      workspaceBg: "#fce7f3",
+      exportBg: "#fbcfe8",
+      exportTitleColor: "#831843",
       accent: "#db2777",
       iconType: "pet"
     },
@@ -763,7 +766,9 @@
       bg: "linear-gradient(135deg, #18181b 0%, #3f3f46 100%)",
       color: "#ffffff",
       fontSize: "1.18rem",
-      workspaceBg: "#fff3e8",
+      workspaceBg: "#e4e4e7",
+      exportBg: "#27272a",
+      exportTitleColor: "#ffffff",
       accent: "#18181b",
       iconType: "heart"
     },
@@ -777,7 +782,9 @@
       bg: "linear-gradient(135deg, #fef9c3 0%, #fde047 100%)",
       color: "#854d0e",
       fontSize: "1.08rem",
-      workspaceBg: "#fff3e8",
+      workspaceBg: "#fef9c3",
+      exportBg: "#fde047",
+      exportTitleColor: "#713f12",
       accent: "#ca8a04",
       iconType: "crown"
     },
@@ -791,7 +798,9 @@
       bg: "linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%)",
       color: "#1e3a8a",
       fontSize: "1.42rem",
-      workspaceBg: "#fff3e8",
+      workspaceBg: "#dbeafe",
+      exportBg: "#93c5fd",
+      exportTitleColor: "#1e3a8a",
       accent: "#1d4ed8",
       iconType: "milk"
     },
@@ -805,7 +814,9 @@
       bg: "linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%)",
       color: "#991b1b",
       fontSize: "1.06rem",
-      workspaceBg: "#fff3e8",
+      workspaceBg: "#fee2e2",
+      exportBg: "#fca5a5",
+      exportTitleColor: "#7f1d1d",
       accent: "#dc2626",
       iconType: "flower"
     }
@@ -1414,6 +1425,12 @@
     });
   }
 
+  async function renderBadgeToCanvasImage(iconType, tier, c) {
+    const svgMarkup = buildBadgeSVG(iconType, tier, c, 92);
+    const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+    return await loadImageSafe(svgDataUrl);
+  }
+
   function drawRoundedRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, r);
@@ -1431,7 +1448,7 @@
       const pal = TIER_PALETTES[activeGroup.iconType];
       const canvasW = 960;
       const padX = 24;
-      const badgeW = 96;
+      const badgeW = 98;
       const gapX = 16;
       const zoneStartX = padX + 14 + badgeW + gapX;
       const zoneW = canvasW - zoneStartX - padX - 14;
@@ -1441,6 +1458,12 @@
       const cardH = coverH + labelH;
       const cardGap = 8;
       const cols = Math.max(1, Math.floor((zoneW + cardGap) / (cardW + cardGap)));
+
+      // เตรียมรูปไอคอนประจำระดับ S-D ของวงปัจจุบัน
+      const badgeImgs = {};
+      for (const t of tiers) {
+        badgeImgs[t] = await renderBadgeToCanvasImage(activeGroup.iconType, t, pal[t]);
+      }
 
       const tierItems = {};
       let totalRowsHeight = 0;
@@ -1467,12 +1490,12 @@
       const ctx = canvas.getContext("2d");
       ctx.scale(2, 2);
 
-      // พื้นหลังกระดาน
-      ctx.fillStyle = activeGroup.workspaceBg || "#fff3e8";
+      // พื้นหลังแยกสีตามธีมของแต่ละวง
+      ctx.fillStyle = activeGroup.exportBg || activeGroup.workspaceBg || "#fff3e8";
       ctx.fillRect(0, 0, canvasW, canvasH);
 
-      // หัวกระดาน
-      ctx.fillStyle = "#0f172a";
+      // หัวกระดานตามสีธีมของวง
+      ctx.fillStyle = activeGroup.exportTitleColor || "#0f172a";
       ctx.font = "900 24px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
       ctx.fillText(`${activeGroup.displayName} Tier List`, padX + 4, 42);
 
@@ -1483,29 +1506,30 @@
         const rowBoxH = tierItems[t + "_h"];
         const c = pal[t];
 
-        // กล่องแถวระดับสีขาว
+        // กล่องแถวระดับ
         ctx.fillStyle = "#ffffff";
         drawRoundedRect(ctx, padX, curY, canvasW - padX * 2, rowBoxH, 18);
         ctx.fill();
-        ctx.strokeStyle = "rgba(15, 23, 42, 0.08)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = c.stroke || "rgba(15, 23, 42, 0.12)";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // ป้ายระดับ S-D
-        ctx.fillStyle = c.main;
-        drawRoundedRect(ctx, padX + 14, curY + (rowBoxH - 72) / 2, badgeW, 72, 14);
-        ctx.fill();
-        ctx.strokeStyle = c.stroke;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = c.text;
-        ctx.font = "900 30px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(t, padX + 14 + badgeW / 2, curY + rowBoxH / 2 + 1);
-        ctx.textAlign = "left";
-        ctx.textBaseline = "alphabetic";
+        // วาดไอคอนประจำระดับ S-D ของวงนั้นๆ
+        const bImg = badgeImgs[t];
+        if (bImg) {
+          const drawW = 86;
+          const drawH = 76;
+          ctx.drawImage(bImg, padX + 16, curY + (rowBoxH - drawH) / 2, drawW, drawH);
+        } else {
+          ctx.fillStyle = c.main;
+          drawRoundedRect(ctx, padX + 16, curY + (rowBoxH - 68) / 2, 82, 68, 14);
+          ctx.fill();
+          ctx.fillStyle = c.text;
+          ctx.font = "900 28px 'Noto Sans Thai', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(t, padX + 57, curY + rowBoxH / 2 + 10);
+          ctx.textAlign = "left";
+        }
 
         // วาดการ์ดเพลงในแถว
         for (let idx = 0; idx < list.length; idx++) {
@@ -1515,7 +1539,6 @@
           const x = zoneStartX + colIdx * (cardW + cardGap);
           const y = curY + 12 + rowIdx * (cardH + cardGap);
 
-          // พื้นปก
           ctx.fillStyle = "#e2e8f0";
           drawRoundedRect(ctx, x, y, cardW, coverH, 8);
           ctx.fill();
@@ -1535,7 +1558,7 @@
             ctx.textAlign = "left";
           }
 
-          // แถบชื่อเพลงด้านล่าง
+          // แถบชื่อเพลงด้านล่างใช้สีตามธีมระดับของวงนั้นๆ
           ctx.fillStyle = c.main;
           drawRoundedRect(ctx, x, y + coverH + 2, cardW, labelH - 2, 6);
           ctx.fill();
@@ -1560,7 +1583,6 @@
       dlLink.href = dataUrl;
       dlLink.download = fileName;
 
-      // ทริกเกอร์ดาวน์โหลดอัตโนมัติบนเดสก์ท็อปด้วย
       const a = document.createElement("a");
       a.href = dataUrl;
       a.download = fileName;
