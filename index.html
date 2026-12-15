@@ -266,22 +266,24 @@
       outline: 2px dashed #64748b;
     }
 
+    /* การ์ดเพลง: ปกสี่เหลี่ยม + แถบชื่อติดกันเป๊ะ ขนาดเท่ากันทุกการ์ด */
     .song-tile {
-      width: 88px;
-      background: #ffffff;
-      border-radius: 10px;
+      width: 86px;
+      background: #1e3a8a;
+      border-radius: 8px;
       overflow: hidden;
       cursor: pointer;
-      border: 1px solid #e2e8f0;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
       user-select: none;
       flex-shrink: 0;
       position: relative;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
     }
     .song-tile:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.18);
     }
     .song-tile.selected-song {
       outline: 3px solid #ea580c;
@@ -293,6 +295,7 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       background: #e2e8f0;
+      flex-shrink: 0;
     }
     .song-cover-wrap img {
       width: 100%;
@@ -322,17 +325,19 @@
     }
 
     .song-tile .title-box {
-      padding: 4px 3px;
-      font-size: 0.68rem;
+      padding: 4px 4px;
+      font-size: 0.66rem;
       font-weight: 800;
       line-height: 1.15;
       color: #ffffff;
       background: #1e3a8a;
       text-align: center;
-      min-height: 32px;
+      height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
@@ -586,7 +591,6 @@
       gap: 6px;
     }
 
-    /* บนโทรศัพท์: เรียง 4 เพลงต่อแถวพอดีเป๊ะ */
     @media (max-width: 640px) {
       .wrap { padding: 14px 8px; }
       .workspace { padding: 10px 8px; }
@@ -599,11 +603,13 @@
       .tier-dropzone .song-tile {
         width: calc((100% - 12px) / 4);
         flex-shrink: 0;
+        border-radius: 6px;
       }
       .pool-scroll-row .song-tile {
-        width: 74px;
+        width: 72px;
+        border-radius: 6px;
       }
-      .song-tile .title-box { font-size: 0.58rem; min-height: 28px; padding: 2px; line-height: 1.12; }
+      .song-tile .title-box { font-size: 0.56rem; height: 28px; padding: 2px; line-height: 1.1; }
       .mini-play-btn { width: 18px; height: 18px; font-size: 0.56rem; right: 2px; bottom: 2px; }
       .search-mini { width: 100%; flex: 1 1 100%; }
       .dock-title { font-size: 0.98rem; }
@@ -833,6 +839,98 @@
       iconType: "flower"
     }
   ];
+
+  // แคชสีที่ดึงจากปกเพลงของแต่ละเพลง
+  const coverPaletteCache = new Map();
+
+  function pickContrastText(r, g, b) {
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum > 0.56 ? "#0f172a" : "#ffffff";
+  }
+
+  function extractColorFromImg(imgEl, fallbackBg, fallbackText) {
+    try {
+      if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) {
+        return { bg: fallbackBg, text: fallbackText };
+      }
+      const c = document.createElement("canvas");
+      c.width = 24;
+      c.height = 24;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, 24, 24);
+      const data = ctx.getImageData(0, 0, 24, 24).data;
+
+      let best = { r: 30, g: 58, b: 138, score: -1 };
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
+        if (a < 180) continue;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const sat = max - min;
+        // เลือกสีที่มีความสดหรือคาแรคเตอร์เด่น ไม่จืดสนิทเกินไป
+        const score = sat * 1.4 + (max > 45 && max < 245 ? 25 : 0);
+        if (score > best.score) {
+          best = { r, g, b, score };
+        }
+      }
+
+      const bg = `rgb(${best.r}, ${best.g}, ${best.b})`;
+      const text = pickContrastText(best.r, best.g, best.b);
+      return { bg, text };
+    } catch (_) {
+      return { bg: fallbackBg, text: fallbackText };
+    }
+  }
+
+  function wrapTitleLines(text, maxCharsPerLine = 11, maxLines = 2) {
+    const clean = String(text || "").trim();
+    if (!clean) return [""];
+
+    const words = clean.split(/\s+/);
+    const lines = [];
+    let current = "";
+
+    for (const w of words) {
+      if (w.length > maxCharsPerLine) {
+        if (current) {
+          lines.push(current);
+          current = "";
+          if (lines.length >= maxLines) break;
+        }
+        for (let i = 0; i < w.length && lines.length < maxLines; i += maxCharsPerLine) {
+          lines.push(w.slice(i, i + maxCharsPerLine));
+        }
+        if (lines.length >= maxLines) break;
+        continue;
+      }
+
+      const next = current ? `${current} ${w}` : w;
+      if (next.length <= maxCharsPerLine) {
+        current = next;
+      } else {
+        lines.push(current);
+        current = w;
+        if (lines.length >= maxLines) break;
+      }
+    }
+
+    if (current && lines.length < maxLines) {
+      lines.push(current);
+    }
+
+    if (lines.length === maxLines) {
+      const joined = words.join(" ");
+      if (joined.length > lines.join(" ").length) {
+        let last = lines[maxLines - 1];
+        lines[maxLines - 1] = last.length >= 2 ? last.slice(0, -1) + "…" : last + "…";
+      }
+    }
+
+    return lines;
+  }
 
   function makeCoverSVG(title, subtitle, c1, c2, textCol) {
     const t = String(title).slice(0, 15);
@@ -1384,23 +1482,39 @@
 
       const isPlaying = playingSongId === song.id && !dockAudio.paused;
       const fallbackArt = makeCoverSVG(song.trackName, song.collectionName, pal.S.main, pal.C.main, "#ffffff");
+      const defaultBg = (zone !== "POOL" && pal[zone]) ? pal[zone].main : "#1e3a8a";
+      const defaultText = (zone !== "POOL" && pal[zone]) ? pal[zone].text : "#ffffff";
+      const cachedCol = coverPaletteCache.get(song.cover);
+
+      const lines = wrapTitleLines(song.trackName, 12, 2);
+      const titleHtml = lines.map(l => `<div>${l}</div>`).join("");
 
       tile.innerHTML = `
         <div class="song-cover-wrap">
-          <img src="${song.cover}" alt="${song.trackName}" onerror="this.src='${fallbackArt}'" />
+          <img src="${song.cover}" alt="${song.trackName}" crossorigin="anonymous" onerror="this.src='${fallbackArt}'" />
           <button type="button" class="mini-play-btn ${isPlaying ? "playing" : ""}" title="ฟังตัวอย่าง">${isPlaying ? "■" : "▶"}</button>
         </div>
-        <div class="title-box" title="${song.trackName} (${song.collectionName})">${song.trackName}</div>
+        <div class="title-box" title="${song.trackName} (${song.collectionName})">${titleHtml}</div>
       `;
 
       const titleBox = tile.querySelector(".title-box");
-      if (zone !== "POOL" && TIER_PALETTES[activeGroup.iconType][zone]) {
-        const tierCol = TIER_PALETTES[activeGroup.iconType][zone];
-        titleBox.style.background = tierCol.main;
-        titleBox.style.color = tierCol.text;
+      const imgEl = tile.querySelector("img");
+
+      const applyColors = (colObj) => {
+        tile.style.background = colObj.bg;
+        titleBox.style.background = colObj.bg;
+        titleBox.style.color = colObj.text;
+      };
+
+      if (cachedCol) {
+        applyColors(cachedCol);
       } else {
-        titleBox.style.background = "#1e3a8a";
-        titleBox.style.color = "#ffffff";
+        applyColors({ bg: defaultBg, text: defaultText });
+        imgEl.addEventListener("load", () => {
+          const extracted = extractColorFromImg(imgEl, defaultBg, defaultText);
+          coverPaletteCache.set(song.cover, extracted);
+          applyColors(extracted);
+        }, { once: true });
       }
 
       const playBtn = tile.querySelector(".mini-play-btn");
@@ -1496,8 +1610,8 @@
       const gapX = 16;
       const zoneStartX = padX + 14 + badgeW + gapX;
       const zoneW = canvasW - zoneStartX - padX - 14;
-      const cardW = 94;
-      const coverH = 76;
+      const cardW = 86;
+      const coverH = 86;
       const labelH = 34;
       const cardH = coverH + labelH;
       const cardGap = 8;
@@ -1519,7 +1633,7 @@
         });
         tierItems[t] = list;
         const rowsCount = Math.max(1, Math.ceil(list.length / cols));
-        const rowBoxH = Math.max(126, rowsCount * (cardH + cardGap) + 18);
+        const rowBoxH = Math.max(132, rowsCount * (cardH + cardGap) + 18);
         tierItems[t + "_h"] = rowBoxH;
         totalRowsHeight += rowBoxH + 12;
       });
@@ -1577,11 +1691,24 @@
           const x = zoneStartX + colIdx * (cardW + cardGap);
           const y = curY + 12 + rowIdx * (cardH + cardGap);
 
-          ctx.fillStyle = "#e2e8f0";
-          drawRoundedRect(ctx, x, y, cardW, coverH, 8);
+          const imgObj = await loadImageSafe(song.cover);
+          let songColor = { bg: c.main, text: c.text };
+
+          if (imgObj) {
+            const tempImg = document.createElement("img");
+            tempImg.src = imgObj.src;
+            const extracted = extractColorFromImg(imgObj, c.main, c.text);
+            coverPaletteCache.set(song.cover, extracted);
+            songColor = extracted;
+          } else if (coverPaletteCache.has(song.cover)) {
+            songColor = coverPaletteCache.get(song.cover);
+          }
+
+          // วาดการ์ดเพลงติดกันเป็นก้อนเดียว (ปกสี่เหลี่ยม + แถบชื่อด้านล่างสีตามปกเพลง)
+          ctx.fillStyle = songColor.bg;
+          drawRoundedRect(ctx, x, y, cardW, cardH, 8);
           ctx.fill();
 
-          const imgObj = await loadImageSafe(song.cover);
           if (imgObj) {
             ctx.save();
             drawRoundedRect(ctx, x, y, cardW, coverH, 8);
@@ -1589,23 +1716,30 @@
             ctx.drawImage(imgObj, x, y, cardW, coverH);
             ctx.restore();
           } else {
-            ctx.fillStyle = c.main;
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillRect(x, y, cardW, coverH);
+            ctx.fillStyle = songColor.bg;
             ctx.font = "900 22px 'Noto Sans JP', sans-serif";
             ctx.textAlign = "center";
             ctx.fillText("♪", x + cardW / 2, y + coverH / 2 + 8);
             ctx.textAlign = "left";
           }
 
-          ctx.fillStyle = c.main;
-          drawRoundedRect(ctx, x, y + coverH + 2, cardW, labelH - 2, 6);
-          ctx.fill();
-
-          ctx.fillStyle = c.text;
-          ctx.font = "800 10px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
+          // ข้อความชื่อเพลงตัดขึ้นบรรทัดใหม่เมื่อยาวเกิน ไม่ล้นออก
+          const lines = wrapTitleLines(song.trackName, 12, 2);
+          ctx.fillStyle = songColor.text;
+          ctx.font = "800 9.5px 'Noto Sans Thai', 'Noto Sans JP', sans-serif";
           ctx.textAlign = "center";
-          const shortTitle = String(song.trackName).slice(0, 14);
-          ctx.fillText(shortTitle, x + cardW / 2, y + coverH + 17);
+          ctx.textBaseline = "middle";
+
+          if (lines.length === 1) {
+            ctx.fillText(lines[0], x + cardW / 2, y + coverH + labelH / 2 + 1);
+          } else {
+            ctx.fillText(lines[0], x + cardW / 2, y + coverH + 10);
+            ctx.fillText(lines[1], x + cardW / 2, y + coverH + 22);
+          }
           ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
         }
 
         curY += rowBoxH + 12;
