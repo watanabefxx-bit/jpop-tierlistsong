@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เว็บทำ J-Pop Tier List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800;900&family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-tier: #eef6ff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --primary: #1d4ed8;
+      --border-soft: #dbeafe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Thai', 'Noto Sans JP', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      padding-bottom: 64px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .site-header { margin-bottom: 24px; }
+    .site-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0b132b;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .site-header p {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    .section-heading {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    /* การ์ดโลโก้ของแต่ละวง */
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .group-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .group-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+    }
+    .group-logo-badge {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .group-logo-main {
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.3px;
+      word-break: break-word;
+    }
+    .group-logo-line {
+      width: 44px;
+      height: 3px;
+      border-radius: 999px;
+      margin-top: 8px;
+      opacity: 0.75;
+    }
+
+    .game-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: 0.15s;
+    }
+    .back-btn:hover {
+      background: #f8fafc;
+      transform: translateX(-2px);
+    }
+
+    .workspace {
+      background: var(--bg-tier);
+      border-radius: 24px;
+      padding: 18px;
+      border: 1px solid var(--border-soft);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.08);
+      transition: 0.15s;
+    }
+    .pill-btn:not(.active) {
+      background: rgba(255, 255, 255, 0.65);
+      border-color: transparent;
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-mini {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.85rem;
+      font-family: inherit;
+      width: 190px;
+    }
+    .btn-soft {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+    .btn-save { background: var(--primary); color: #fff; }
+    .btn-save:hover { filter: brightness(0.92); }
+    .btn-reset { background: #fee2e2; color: #b91c1c; }
+    .btn-reset:hover { background: #fecaca; }
+
+    #capture-box {
+      background: var(--bg-tier);
+      padding: 12px;
+      border-radius: 20px;
+      transition: background 0.25s ease;
+    }
+    .capture-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 8px 10px;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+    .capture-title small { font-weight: 600; color: #64748b; font-size: 0.78rem; }
+
+    .tier-card-row {
+      display: flex;
+      align-items: stretch;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      min-height: 112px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      border: 1px solid #e2e8f0;
+    }
+    .tier-card-row:last-child { margin-bottom: 0; }
+
+    .cat-badge-wrap {
+      width: 96px;
+      min-width: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+    }
+
+    .tier-dropzone {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+      min-height: 86px;
+      padding: 4px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    .tier-dropzone.drag-over {
+      background: #f1f5f9;
+      outline: 2px dashed #64748b;
+    }
+
+    .song-tile {
+      width: 104px;
+      background: #f8fafc;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: grab;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      user-select: none;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .song-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+    .song-tile:active { cursor: grabbing; }
+    .song-cover-wrap {
+      position: relative;
+      width: 104px;
+      height: 84px;
+      background: #e2e8f0;
+    }
+    .song-cover-wrap img {
+      width: 104px;
+      height: 84px;
+      object-fit: cover;
+      display: block;
+    }
+    .mini-play-btn {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .mini-play-btn.playing {
+      background: #ef4444;
+    }
+    .song-tile .title-box {
+      padding: 6px 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0f172a;
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+    }
+    .song-tile.title-track .title-box {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .pool-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      margin-top: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .pool-header {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pool-scroll-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+    .pool-scroll-row::-webkit-scrollbar { height: 10px; }
+    .pool-scroll-row::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .pool-scroll-row::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 370px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+    }
+    .modal-box img {
+      width: 140px;
+      height: 140px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    .modal-box h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .modal-box p { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 10px; }
+    .audio-hint {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 8px;
+      min-height: 18px;
+    }
+    audio { width: 100%; height: 36px; margin-bottom: 12px; }
+    .modal-tiers {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .modal-tier-btn {
+      padding: 9px 0;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="page-view active" id="page-select-group">
+    <header class="site-header">
+      <h1>เว็บทำ J-Pop Tier List</h1>
+      <p>จัดอันดับเพลงของวงที่ชอบ แล้วทำเป็นรูป</p>
+    </header>
+
+    <section>
+      <div class="section-heading">เลือกวง</div>
+      <div class="group-grid" id="group-grid"></div>
+    </section>
+  </div>
+
+  <div class="page-view" id="page-tier-game">
+    <div class="game-topbar">
+      <button class="back-btn" onclick="goToGroupSelectPage()">← เลือกวงอื่น</button>
+    </div>
+
+    <section class="workspace" id="workspace-box">
+      <div class="top-bar">
+        <div class="filter-pills">
+          <button class="pill-btn active" id="btn-all" onclick="setFilterMode('ALL')">ทุกเพลง (0)</button>
+          <button class="pill-btn" id="btn-title" onclick="setFilterMode('TITLE')">เพลงไตเติล (0)</button>
+        </div>
+
+        <div class="tool-actions">
+          <input type="text" id="search-input" class="search-mini" placeholder="ค้นหาเพลง / อัลบั้ม..." />
+          <button class="btn-soft btn-reset" onclick="resetAll()">เริ่มใหม่</button>
+          <button class="btn-soft btn-save" id="btn-save-img" onclick="saveAsImage()">ทำเป็นรูป</button>
+        </div>
+      </div>
+
+      <div id="capture-box">
+        <div class="capture-title">
+          <span id="current-group-banner">Snow Man</span>
+          <small>J-Pop Tier List</small>
+        </div>
+
+        <div class="tier-card-row">
+          <div class="cat-badge-wrap" id="badge-S"></div>
+          <div class="tier-dropzone" data-tier="S" id="zone-S"></div>
+        </div>
+        <div class="tier-card-row">
+          <div class="cat-badge-wrap" id="badge-A"></div>
+          <div class="tier-dropzone" data-tier="A" id="zone-A"></div>
+        </div>
+        <div class="tier-card-row">
+          <div class="cat-badge-wrap" id="badge-B"></div>
+          <div class="tier-dropzone" data-tier="B" id="zone-B"></div>
+        </div>
+        <div class="tier-card-row">
+          <div class="cat-badge-wrap" id="badge-C"></div>
+          <div class="tier-dropzone" data-tier="C" id="zone-C"></div>
+        </div>
+        <div class="tier-card-row">
+          <div class="cat-badge-wrap" id="badge-D"></div>
+          <div class="tier-dropzone" data-tier="D" id="zone-D"></div>
+        </div>
+      </div>
+
+      <div class="pool-card">
+        <div class="pool-header">
+          <span>เหลือ <span id="remaining-count">0</span> เพลง แตะ หรือกดค้างแล้วลาก</span>
+        </div>
+        <div class="pool-scroll-row" data-tier="POOL" id="pool-row"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <img id="m-cover" src="" alt="cover" crossorigin="anonymous" />
+    <h3 id="m-title"></h3>
+    <p id="m-album"></p>
+    <div class="audio-hint" id="m-audio-hint"></div>
+    <audio id="m-audio" controls></audio>
+    <div class="modal-tiers">
+      <button class="modal-tier-btn" onclick="placeSong('S')">S</button>
+      <button class="modal-tier-btn" onclick="placeSong('A')">A</button>
+      <button class="modal-tier-btn" onclick="placeSong('B')">B</button>
+      <button class="modal-tier-btn" onclick="placeSong('C')">C</button>
+      <button class="modal-tier-btn" onclick="placeSong('D')">D</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="btn-soft btn-reset" onclick="placeSong('POOL')">นำกลับคลัง</button>
+      <button class="btn-soft" style="background:#e2e8f0;color:#0f172a;" onclick="closeModal()">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<audio id="quick-audio"></audio>
+
+<script>
+  // โลโก้ของแต่ละวงบนหน้าเลือกวง
+  const GROUPS = [
+    {
+      id: "snowman",
+      artistMatch: ["snow man"],
+      displayName: "Snow Man",
+      bg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)",
+      color: "#0369a1",
+      fontSize: "1.22rem",
+      workspaceBg: "#eef8ff",
+      accent: "#0284c7",
+      iconType: "snowman"
+    },
+    {
+      id: "naniwa",
+      artistMatch: ["なにわ男子", "naniwa danshi"],
+      displayName: "なにわ男子",
+      bg: "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)",
+      color: "#be185d",
+      fontSize: "1.28rem",
+      workspaceBg: "#fff1f7",
+      accent: "#db2777",
+      iconType: "pet"
+    },
+    {
+      id: "sixtones",
+      artistMatch: ["sixtones"],
+      displayName: "SixTONES",
+      bg: "linear-gradient(135deg, #18181b 0%, #3f3f46 100%)",
+      color: "#ffffff",
+      fontSize: "1.18rem",
+      workspaceBg: "#f4f4f5",
+      accent: "#18181b",
+      iconType: "heart"
+    },
+    {
+      id: "kp",
+      artistMatch: ["king & prince", "king and prince"],
+      displayName: "King & Prince",
+      bg: "linear-gradient(135deg, #fef9c3 0%, #fde047 100%)",
+      color: "#854d0e",
+      fontSize: "1.08rem",
+      workspaceBg: "#fffbeb",
+      accent: "#ca8a04",
+      iconType: "crown"
+    },
+    {
+      id: "milk",
+      artistMatch: ["m!lk"],
+      displayName: "M!LK",
+      bg: "linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%)",
+      color: "#1e3a8a",
+      fontSize: "1.42rem",
+      workspaceBg: "#eff6ff",
+      accent: "#1d4ed8",
+      iconType: "milk"
+    },
+    {
+      id: "hsj",
+      artistMatch: ["hey! say! jump", "hey!say!jump"],
+      displayName: "Hey! Say! JUMP",
+      bg: "linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%)",
+      color: "#991b1b",
+      fontSize: "1.06rem",
+      workspaceBg: "#fff5f5",
+      accent: "#dc2626",
+      iconType: "flower"
+    }
+  ];
+
+  // รายชื่อเพลงเฉพาะของแต่ละวงญี่ปุ่น (ห้ามเอาศิลปินอื่นชื่อซ้ำมาปน)
+  const CATALOG = {
+    snowman: [
+      { t: "D.D.", a: "D.D. / Imitation Rain", n: 1, title: true },
+      { t: "Crazy F-R-E-S-H Beat", a: "D.D. / Imitation Rain", n: 2, title: false },
+      { t: "KISSIN' MY LIPS", a: "KISSIN' MY LIPS / Stories", n: 1, title: true },
+      { t: "Stories", a: "KISSIN' MY LIPS / Stories", n: 2, title: true },
+      { t: "Grandeur", a: "Grandeur", n: 1, title: true },
+      { t: "Big Bang Sweet", a: "Grandeur", n: 2, title: false },
+      { t: "HELLO HELLO", a: "HELLO HELLO", n: 1, title: true },
+      { t: "YumYumYum ~SpicyGirl~", a: "HELLO HELLO", n: 2, title: false },
+      { t: "Secret Touch", a: "Snow Mania S1", n: 1, title: true },
+      { t: "EVOLUTION", a: "Snow Mania S1", n: 2, title: false },
+      { t: "Snow Man's Life is Wonderful", a: "Snow Mania S1", n: 3, title: false },
+      { t: "君の彼氏になりたい。", a: "Snow Mania S1", n: 4, title: false },
+      { t: "ブラザービート", a: "Snow Labo. S2", n: 1, title: true },
+      { t: "オレンジkiss", a: "Snow Labo. S2", n: 2, title: true },
+      { t: "JUICY", a: "Snow Labo. S2", n: 3, title: false },
+      { t: "Toxic Girl", a: "Snow Labo. S2", n: 4, title: false },
+      { t: "タペストリー", a: "i DO ME", n: 1, title: true },
+      { t: "W", a: "i DO ME", n: 2, title: true },
+      { t: "あいことば", a: "i DO ME", n: 3, title: false },
+      { t: "Bass Bon", a: "i DO ME", n: 4, title: false },
+      { t: "Dangerholic", a: "RAYS", n: 1, title: true },
+      { t: "LOVE TRIGGER", a: "RAYS", n: 2, title: true },
+      { t: "We'll go together", a: "RAYS", n: 3, title: true },
+      { t: "EMPIRE", a: "RAYS", n: 4, title: false },
+      { t: "BREAKOUT", a: "BREAKOUT / 君は僕のもの", n: 1, title: true },
+      { t: "君は僕のもの", a: "BREAKOUT / 君は僕のもの", n: 2, title: true }
+    ],
+    naniwa: [
+      { t: "初心LOVE", a: "1st Love", n: 1, title: true },
+      { t: "NANIWA'n WAY", a: "1st Love", n: 2, title: false },
+      { t: "ダイヤモンドスマイル", a: "1st Love", n: 3, title: false },
+      { t: "関西アイニー", a: "1st Love", n: 4, title: false },
+      { t: "The Answer", a: "The Answer / サチアレ", n: 1, title: true },
+      { t: "サチアレ", a: "The Answer / サチアレ", n: 2, title: true },
+      { t: "ハッピーサプライズ", a: "POPMALL", n: 1, title: true },
+      { t: "Special Kiss", a: "POPMALL", n: 2, title: true },
+      { t: "POPPIN' HOPPIN' Lovin'", a: "POPMALL", n: 3, title: false },
+      { t: "LAI-LA-LA", a: "POPMALL", n: 4, title: false },
+      { t: "Make Up Day", a: "+Alpha", n: 1, title: true },
+      { t: "Missing", a: "+Alpha", n: 2, title: true },
+      { t: "コイスルヒカリ", a: "+Alpha", n: 3, title: true },
+      { t: "+Alpha", a: "+Alpha", n: 4, title: false },
+      { t: "恋やけどめ", a: "+Alpha", n: 5, title: false }
+    ],
+    sixtones: [
+      { t: "Imitation Rain", a: "1ST", n: 1, title: true },
+      { t: "NAVIGATOR", a: "1ST", n: 2, title: true },
+      { t: "Telephone", a: "1ST", n: 3, title: false },
+      { t: "NEW ERA", a: "CITY", n: 1, title: true },
+      { t: "僕が僕じゃないみたいだ", a: "CITY", n: 2, title: true },
+      { t: "マスカラ", a: "声", n: 1, title: true },
+      { t: "共鳴", a: "声", n: 2, title: true },
+      { t: "Good Luck!", a: "声", n: 3, title: true },
+      { t: "ふたり", a: "声", n: 4, title: true },
+      { t: "わたし", a: "THE VIBES", n: 1, title: true },
+      { t: "こっから", a: "THE VIBES", n: 2, title: true },
+      { t: "CREAK", a: "THE VIBES", n: 3, title: true },
+      { t: "ABARERO", a: "THE VIBES", n: 4, title: false },
+      { t: "音色", a: "GOLD", n: 1, title: true },
+      { t: "GONG", a: "GOLD", n: 2, title: false },
+      { t: "ここに帰ってきて", a: "GOLD", n: 3, title: false }
+    ],
+    kp: [
+      { t: "シンデレラガール", a: "King & Prince", n: 1, title: true },
+      { t: "Memorial", a: "King & Prince", n: 2, title: true },
+      { t: "High On Love!", a: "King & Prince", n: 3, title: false },
+      { t: "君を待ってる", a: "L&", n: 1, title: true },
+      { t: "koi-wazurai", a: "L&", n: 2, title: true },
+      { t: "&LOVE", a: "L&", n: 3, title: false },
+      { t: "Mazy Night", a: "Re:Sense", n: 1, title: true },
+      { t: "I promise", a: "Re:Sense", n: 2, title: true },
+      { t: "Magic Touch", a: "Re:Sense", n: 3, title: true },
+      { t: "Beating Hearts", a: "Re:Sense", n: 4, title: true },
+      { t: "ichiban", a: "Made in", n: 1, title: true },
+      { t: "ツキヨミ", a: "Made in", n: 2, title: true },
+      { t: "彩り", a: "Made in", n: 3, title: true },
+      { t: "Life goes on", a: "Made in", n: 4, title: true },
+      { t: "We are young", a: "Made in", n: 5, title: true },
+      { t: "なにもの", a: "ピース", n: 1, title: true },
+      { t: "愛し生きること", a: "ピース", n: 2, title: false },
+      { t: "halfmoon", a: "Re:ERA", n: 1, title: true },
+      { t: "moooove!!", a: "Re:ERA", n: 2, title: false }
+    ],
+    milk: [
+      { t: "コーヒーが飲めません", a: "王道シングル", n: 1, title: true },
+      { t: "新学期アラカルト", a: "王道シングル", n: 2, title: true },
+      { t: "Ribbon", a: "Ribbon", n: 1, title: true },
+      { t: "桜咲く頃には", a: "Ribbon", n: 2, title: true },
+      { t: "サラブレッド御曹司", a: "Ribbon", n: 3, title: false },
+      { t: "ハピネス", a: "Jewel", n: 1, title: true },
+      { t: "bonbon chocolat", a: "Jewel", n: 2, title: true },
+      { t: "Kiss Plan", a: "Jewel", n: 3, title: false },
+      { t: "ブルーシャワー", a: "M!X", n: 1, title: true },
+      { t: "イイじゃん", a: "M!X", n: 2, title: true },
+      { t: "シアワセシェア", a: "M!X", n: 3, title: false }
+    ],
+    hsj: [
+      { t: "Ultra Music Power", a: "JUMP NO. 1", n: 1, title: true },
+      { t: "Dreams come true", a: "JUMP NO. 1", n: 2, title: true },
+      { t: "Your Seed", a: "JUMP NO. 1", n: 3, title: true },
+      { t: "真夜中のシャドーボーイ", a: "JUMP WORLD", n: 1, title: true },
+      { t: "瞳のスクリーン", a: "JUMP WORLD", n: 2, title: true },
+      { t: "OVER", a: "smart", n: 1, title: true },
+      { t: "Magic Power", a: "smart", n: 2, title: true },
+      { t: "ウィークエンダー", a: "DEAR.", n: 1, title: true },
+      { t: "キミアトラクション", a: "DEAR.", n: 2, title: true },
+      { t: "真剣SUNSHINE", a: "DEAR.", n: 3, title: true },
+      { t: "Fantastic Time", a: "DEAR.", n: 4, title: true },
+      { t: "White Love", a: "SENSE or LOVE", n: 1, title: true },
+      { t: "マエヲムケ", a: "SENSE or LOVE", n: 2, title: true },
+      { t: "ファンファーレ!", a: "Fab! -Music speaks-", n: 1, title: true },
+      { t: "ネガティブファイター", a: "FILMUSIC!", n: 1, title: true },
+      { t: "群青ランナウェイ", a: "FILMUSIC!", n: 2, title: true },
+      { t: "DEAR MY LOVER", a: "PULL UP!", n: 1, title: true },
+      { t: "ウラオモテ", a: "PULL UP!", n: 2, title: true },
+      { t: "encore", a: "encore", n: 1, title: true }
+    ]
+  };
+
+  function makeCoverSVG(title, subtitle, c1, c2, textCol) {
+    const t = String(title).slice(0, 15);
+    const s = String(subtitle || "").slice(0, 18);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="260" height="260" rx="20" fill="url(#bg)"/>
+      <circle cx="130" cy="102" r="46" fill="rgba(255,255,255,0.22)"/>
+      <text x="130" y="116" text-anchor="middle" fill="${textCol}" font-size="38" font-weight="900" font-family="Noto Sans JP, Noto Sans Thai, sans-serif">♪</text>
+      <text x="130" y="182" text-anchor="middle" fill="${textCol}" font-size="20" font-weight="800" font-family="Noto Sans JP, Noto Sans Thai, sans-serif">${t}</text>
+      <text x="130" y="208" text-anchor="middle" fill="${textCol}" opacity="0.82" font-size="12" font-weight="600" font-family="Noto Sans JP, Noto Sans Thai, sans-serif">${s}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  const TIER_PALETTES = {
+    snowman: {
+      S: { main: "#0284c7", soft: "#e0f2fe", text: "#ffffff", stroke: "#0369a1" },
+      A: { main: "#38bdf8", soft: "#f0f9ff", text: "#0c4a6e", stroke: "#0284c7" },
+      B: { main: "#7dd3fc", soft: "#f0f9ff", text: "#0f172a", stroke: "#0ea5e9" },
+      C: { main: "#bae6fd", soft: "#f8fafc", text: "#1e293b", stroke: "#38bdf8" },
+      D: { main: "#e0f2fe", soft: "#ffffff", text: "#334155", stroke: "#7dd3fc" }
+    },
+    pet: {
+      S: { main: "#db2777", soft: "#fce7f3", text: "#ffffff", stroke: "#9d174d" },
+      A: { main: "#f472b6", soft: "#fdf2f8", text: "#ffffff", stroke: "#db2777" },
+      B: { main: "#ec4899", soft: "#fdf2f8", text: "#ffffff", stroke: "#9d174d" },
+      C: { main: "#f9a8d4", soft: "#fff5fa", text: "#831843", stroke: "#be185d" },
+      D: { main: "#f472b6", soft: "#ffffff", text: "#ffffff", stroke: "#9d174d" }
+    },
+    heart: {
+      S: { main: "#111827", soft: "#f3f4f6", text: "#ffffff", stroke: "#111827" },
+      A: { main: "#374151", soft: "#f9fafb", text: "#ffffff", stroke: "#1f2937" },
+      B: { main: "#6b7280", soft: "#f9fafb", text: "#ffffff", stroke: "#374151" },
+      C: { main: "#d1d5db", soft: "#ffffff", text: "#111827", stroke: "#4b5563" },
+      D: { main: "#ffffff", soft: "#ffffff", text: "#111827", stroke: "#111827" }
+    },
+    crown: {
+      S: { main: "#ca8a04", soft: "#fef9c3", text: "#ffffff", stroke: "#854d0e" },
+      A: { main: "#eab308", soft: "#fefce8", text: "#422006", stroke: "#a16207" },
+      B: { main: "#facc15", soft: "#fefce8", text: "#422006", stroke: "#ca8a04" },
+      C: { main: "#fde047", soft: "#fffbeb", text: "#713f12", stroke: "#eab308" },
+      D: { main: "#fef9c3", soft: "#ffffff", text: "#854d0e", stroke: "#ca8a04" }
+    },
+    milk: {
+      S: { main: "#1d4ed8", soft: "#dbeafe", text: "#ffffff", stroke: "#1e3a8a" },
+      A: { main: "#2563eb", soft: "#eff6ff", text: "#ffffff", stroke: "#1d4ed8" },
+      B: { main: "#60a5fa", soft: "#eff6ff", text: "#0f172a", stroke: "#2563eb" },
+      C: { main: "#93c5fd", soft: "#f8fafc", text: "#1e3a8a", stroke: "#3b82f6" },
+      D: { main: "#dbeafe", soft: "#ffffff", text: "#1e3a8a", stroke: "#60a5fa" }
+    },
+    flower: {
+      S: { main: "#dc2626", soft: "#fee2e2", text: "#ffffff", stroke: "#991b1b" },
+      A: { main: "#ef4444", soft: "#fef2f2", text: "#ffffff", stroke: "#dc2626" },
+      B: { main: "#f87171", soft: "#fef2f2", text: "#ffffff", stroke: "#dc2626" },
+      C: { main: "#fca5a5", soft: "#fff5f5", text: "#7f1d1d", stroke: "#ef4444" },
+      D: { main: "#fee2e2", soft: "#ffffff", text: "#991b1b", stroke: "#dc2626" }
+    }
+  };
+
+  function renderDogSVG(tier, c) {
+    return `
+      <svg width="84" height="72" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="22" cy="36" rx="11" ry="19" transform="rotate(16 22 36)" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6"/>
+        <ellipse cx="82" cy="36" rx="11" ry="19" transform="rotate(-16 82 36)" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6"/>
+        <ellipse cx="52" cy="50" rx="31" ry="26" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.6"/>
+        <text x="52" y="59" text-anchor="middle" fill="${c.text}" font-size="24" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+      </svg>
+    `;
+  }
+
+  function renderCatSVG(tier, c) {
+    return `
+      <svg width="84" height="72" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="24,38 20,11 44,26" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="80,38 84,11 60,26" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <line x1="6" y1="46" x2="22" y2="49" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="6" y1="56" x2="22" y2="55" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="82" y1="49" x2="98" y2="46" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="82" y1="55" x2="98" y2="56" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="52" cy="52" rx="31" ry="25" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.6"/>
+        <text x="52" y="60" text-anchor="middle" fill="${c.text}" font-size="24" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+      </svg>
+    `;
+  }
+
+  function buildBadgeSVG(iconType, tier, c) {
+    if (iconType === "snowman") {
+      return `
+        <svg width="84" height="74" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
+          <rect x="33" y="4" width="34" height="8" rx="4" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
+          <rect x="38" y="11" width="24" height="10" rx="3" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.5"/>
+          <circle cx="50" cy="31" r="13" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.5"/>
+          <circle cx="45.5" cy="29" r="2" fill="${c.stroke}"/>
+          <circle cx="54.5" cy="29" r="2" fill="${c.stroke}"/>
+          <polygon points="50,31 57,33 50,35" fill="${c.main}"/>
+          <rect x="36" y="42" width="28" height="6" rx="3" fill="${c.main}"/>
+          <circle cx="50" cy="63" r="21" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
+          <text x="50" y="70" text-anchor="middle" fill="${c.text}" font-size="22" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+        </svg>
+      `;
+    }
+    if (iconType === "pet") {
+      return (tier === "S" || tier === "B" || tier === "D") ? renderDogSVG(tier, c) : renderCatSVG(tier, c);
+    }
+    if (iconType === "heart") {
+      return `
+        <svg width="82" height="72" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 78 C50 78 12 52 12 27 C12 15 22 8 33 8 C41 8 47 13 50 19 C53 13 59 8 67 8 C78 8 88 15 88 27 C88 52 50 78 50 78 Z"
+                fill="${c.main}" stroke="${c.stroke}" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="50" y="47" text-anchor="middle" fill="${c.text}" font-size="25" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+        </svg>
+      `;
+    }
+    if (iconType === "crown") {
+      return `
+        <svg width="84" height="72" viewBox="0 0 100 84" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="14,66 10,24 33,42 50,14 67,42 90,24 86,66"
+                   fill="${c.main}" stroke="${c.stroke}" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="14" y="64" width="72" height="10" rx="5" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.5"/>
+          <circle cx="50" cy="11" r="4.5" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2"/>
+          <text x="50" y="57" text-anchor="middle" fill="${c.text}" font-size="22" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+        </svg>
+      `;
+    }
+    if (iconType === "milk") {
+      return `
+        <svg width="78" height="74" viewBox="0 0 92 88" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="24,24 34,8 58,8 68,24" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="22" y="24" width="48" height="54" rx="7" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.8"/>
+          <rect x="26" y="34" width="40" height="32" rx="4" fill="${c.soft}"/>
+          <text x="46" y="58" text-anchor="middle" fill="${c.stroke}" font-size="22" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+        </svg>
+      `;
+    }
+    return `
+      <svg width="82" height="74" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
+        <circle cx="76" cy="35" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
+        <circle cx="66" cy="65" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
+        <circle cx="34" cy="65" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
+        <circle cx="24" cy="35" r="13" fill="${c.main}" stroke="${c.stroke}" stroke-width="2.5"/>
+        <circle cx="50" cy="44" r="19" fill="${c.soft}" stroke="${c.stroke}" stroke-width="2.8"/>
+        <text x="50" y="52" text-anchor="middle" fill="${c.stroke}" font-size="21" font-weight="900" font-family="Noto Sans Thai, sans-serif">${tier}</text>
+      </svg>
+    `;
+  }
+
+  function applyGroupTheme(group) {
+    const palette = TIER_PALETTES[group.iconType];
+    const ws = document.getElementById("workspace-box");
+    const cap = document.getElementById("capture-box");
+    const saveBtn = document.getElementById("btn-save-img");
+
+    ws.style.background = group.workspaceBg;
+    cap.style.background = group.workspaceBg;
+    saveBtn.style.background = group.accent;
+
+    document.querySelectorAll(".pill-btn").forEach(btn => {
+      btn.style.color = group.accent;
+      btn.style.borderColor = btn.classList.contains("active") ? group.accent : "transparent";
+    });
+
+    ["S", "A", "B", "C", "D"].forEach(tier => {
+      document.getElementById(`badge-${tier}`).innerHTML = buildBadgeSVG(
+        group.iconType,
+        tier,
+        palette[tier]
+      );
+    });
+  }
+
+  let activeGroup = GROUPS[0];
+  let songs = [];
+  let placements = {};
+  let filterMode = "ALL";
+  let pickedSong = null;
+  let playingSongId = null;
+
+  const quickAudio = document.getElementById("quick-audio");
+  quickAudio.addEventListener("ended", () => {
+    playingSongId = null;
+    renderBoard();
+  });
+
+  function stopAllAudio() {
+    quickAudio.pause();
+    quickAudio.currentTime = 0;
+    playingSongId = null;
+    const mAudio = document.getElementById("m-audio");
+    mAudio.pause();
+    mAudio.currentTime = 0;
+  }
+
+  function goToGroupSelectPage() {
+    stopAllAudio();
+    document.getElementById("page-tier-game").classList.remove("active");
+    document.getElementById("page-select-group").classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openGroupGamePage(group) {
+    stopAllAudio();
+    activeGroup = group;
+    filterMode = "ALL";
+    document.getElementById("search-input").value = "";
+    document.getElementById("btn-all").classList.add("active");
+    document.getElementById("btn-title").classList.remove("active");
+
+    document.getElementById("page-select-group").classList.remove("active");
+    document.getElementById("page-tier-game").classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    applyGroupTheme(group);
+    loadSongsForGroup(group);
+  }
+
+  function renderGroupCards() {
+    const grid = document.getElementById("group-grid");
+    grid.innerHTML = "";
+    GROUPS.forEach(g => {
+      const card = document.createElement("div");
+      card.className = "group-card";
+      card.style.background = g.bg;
+      card.innerHTML = `
+        <div class="group-logo-badge">
+          <div class="group-logo-main" style="color:${g.color};font-size:${g.fontSize};">${g.displayName}</div>
+          <div class="group-logo-line" style="background:${g.color};"></div>
+        </div>
+      `;
+      card.onclick = () => openGroupGamePage(g);
+      grid.appendChild(card);
+    });
+  }
+
+  function isExactTargetArtist(artistName, group) {
+    const a = String(artistName || "").toLowerCase().trim();
+    if (!a) return false;
+    return group.artistMatch.some(m => a === m || a.startsWith(m + " ") || a.startsWith(m + "(") || a.startsWith(m + "（"));
+  }
+
+  async function loadSongsForGroup(group) {
+    document.getElementById("current-group-banner").textContent = group.displayName;
+    const pal = TIER_PALETTES[group.iconType];
+
+    // สร้างรายการเพลงเฉพาะของวงนี้ (ไม่ซ้ำชื่อเพลง)
+    const uniqueByTitle = new Map();
+    (CATALOG[group.id] || []).forEach((item, idx) => {
+      const key = item.t.trim().toLowerCase();
+      if (!uniqueByTitle.has(key)) {
+        uniqueByTitle.set(key, {
+          id: `${group.id}-${idx}`,
+          trackName: item.t,
+          collectionName: item.a,
+          trackNumber: item.n || idx + 1,
+          isTitle: Boolean(item.title),
+          cover: makeCoverSVG(item.t, item.a, pal.S.main, pal.C.main, "#ffffff"),
+          previewUrl: ""
+        });
+      }
+    });
+
+    songs = Array.from(uniqueByTitle.values());
+    placements = {};
+    songs.forEach(s => { placements[s.id] = "POOL"; });
+    updateFilterCounts();
+    renderBoard();
+
+    // ดึงปกและเสียงพรีวิวจาก iTunes เฉพาะที่ artistName ตรงกับวงนี้เท่านั้น
+    try {
+      const res = await fetch(
+        `https://itunes.apple.com/search?term=${encodeURIComponent(group.displayName)}&country=JP&entity=song&limit=100`
+      );
+      if (!res.ok) return;
+      const data = await res.json();
+      const validTracks = (data.results || []).filter(r =>
+        r.trackName &&
+        r.artworkUrl100 &&
+        isExactTargetArtist(r.artistName, group) &&
+        !/karaoke|instrumental|off vocal|voice|commentary/i.test(r.trackName)
+      );
+
+      validTracks.forEach(r => {
+        const key = r.trackName.trim().toLowerCase();
+        const match = songs.find(s => s.trackName.trim().toLowerCase() === key);
+        if (match) {
+          match.cover = r.artworkUrl100.replace("100x100", "300x300");
+          if (r.previewUrl) match.previewUrl = r.previewUrl;
+        }
+      });
+
+      renderBoard();
+    } catch (_) {
+      // ใช้รายการตั้งต้นต่อได้ทันที
+    }
+  }
+
+  function updateFilterCounts() {
+    const total = songs.length;
+    const titleTotal = songs.filter(s => s.isTitle).length;
+    document.getElementById("btn-all").textContent = `ทุกเพลง (${total})`;
+    document.getElementById("btn-title").textContent = `เพลงไตเติล (${titleTotal})`;
+  }
+
+  function setFilterMode(mode) {
+    filterMode = mode;
+    document.getElementById("btn-all").classList.toggle("active", mode === "ALL");
+    document.getElementById("btn-title").classList.toggle("active", mode === "TITLE");
+    applyGroupTheme(activeGroup);
+    renderBoard();
+  }
+
+  function toggleQuickPreview(event, song) {
+    event.stopPropagation();
+    if (!song.previewUrl) {
+      openSongModal(song);
+      return;
+    }
+
+    if (playingSongId === song.id) {
+      quickAudio.pause();
+      playingSongId = null;
+      renderBoard();
+      return;
+    }
+
+    quickAudio.src = song.previewUrl;
+    quickAudio.play().catch(() => {});
+    playingSongId = song.id;
+    renderBoard();
+  }
+
+  function renderBoard() {
+    const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+    ["S", "A", "B", "C", "D"].forEach(t => {
+      document.getElementById(`zone-${t}`).innerHTML = "";
+    });
+    const poolEl = document.getElementById("pool-row");
+    poolEl.innerHTML = "";
+
+    let remainingInPool = 0;
+    const pal = TIER_PALETTES[activeGroup.iconType];
+
+    songs.forEach(song => {
+      if (filterMode === "TITLE" && !song.isTitle) return;
+
+      const zone = placements[song.id] || "POOL";
+      const matchKeyword =
+        !keyword ||
+        song.trackName.toLowerCase().includes(keyword) ||
+        (song.collectionName && song.collectionName.toLowerCase().includes(keyword));
+
+      if (zone === "POOL" && !matchKeyword) return;
+
+      const tile = document.createElement("div");
+      tile.className = `song-tile ${song.isTitle ? "title-track" : ""}`;
+      tile.draggable = true;
+      tile.dataset.songId = song.id;
+
+      const isPlaying = playingSongId === song.id;
+      const fallbackArt = makeCoverSVG(song.trackName, song.collectionName, pal.S.main, pal.C.main, "#ffffff");
+
+      tile.innerHTML = `
+        <div class="song-cover-wrap">
+          <img src="${song.cover}" alt="${song.trackName}" crossorigin="anonymous" onerror="this.src='${fallbackArt}'" />
+          <button type="button" class="mini-play-btn ${isPlaying ? "playing" : ""}" title="ฟังตัวอย่าง">${isPlaying ? "■" : "▶"}</button>
+        </div>
+        <div class="title-box" title="${song.trackName} (${song.collectionName})">${song.trackName}</div>
+      `;
+
+      if (song.isTitle) {
+        tile.querySelector(".title-box").style.background = activeGroup.accent;
+      }
+
+      const playBtn = tile.querySelector(".mini-play-btn");
+      playBtn.addEventListener("click", e => toggleQuickPreview(e, song));
+
+      tile.addEventListener("dragstart", e => {
+        e.dataTransfer.setData("text/plain", String(song.id));
+      });
+
+      tile.addEventListener("click", () => openSongModal(song));
+
+      if (zone === "POOL") {
+        poolEl.appendChild(tile);
+        remainingInPool++;
+      } else {
+        document.getElementById(`zone-${zone}`).appendChild(tile);
+      }
+    });
+
+    document.getElementById("remaining-count").textContent = remainingInPool;
+  }
+
+  function enableDragDropZones() {
+    document.querySelectorAll(".tier-dropzone, .pool-scroll-row").forEach(zone => {
+      zone.addEventListener("dragover", e => {
+        e.preventDefault();
+        zone.classList.add("drag-over");
+      });
+      zone.addEventListener("dragleave", () => {
+        zone.classList.remove("drag-over");
+      });
+      zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const songId = e.dataTransfer.getData("text/plain");
+        const targetTier = zone.dataset.tier;
+        if (songId && targetTier) {
+          placements[songId] = targetTier;
+          renderBoard();
+        }
+      });
+    });
+  }
+
+  function openSongModal(song) {
+    quickAudio.pause();
+    playingSongId = null;
+    renderBoard();
+
+    pickedSong = song;
+    document.getElementById("m-cover").src = song.cover;
+    document.getElementById("m-title").textContent = song.trackName;
+    document.getElementById("m-album").textContent = song.collectionName || "";
+
+    const audio = document.getElementById("m-audio");
+    const hint = document.getElementById("m-audio-hint");
+
+    if (song.previewUrl) {
+      audio.src = song.previewUrl;
+      audio.style.display = "block";
+      hint.textContent = "กด ▶ บนแถบเสียงเพื่อฟังตัวอย่างเพลง";
+    } else {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.style.display = "none";
+      hint.textContent = "เพลงนี้ไม่มีไฟล์พรีวิวในระบบสตรีมมิง (เลือกจัดอันดับ S–D ได้เลย)";
+    }
+    document.getElementById("modal-bg").style.display = "flex";
+  }
+
+  function closeModal() {
+    const audio = document.getElementById("m-audio");
+    audio.pause();
+    document.getElementById("modal-bg").style.display = "none";
+  }
+
+  function placeSong(tier) {
+    if (!pickedSong) return;
+    placements[pickedSong.id] = tier;
+    closeModal();
+    renderBoard();
+  }
+
+  function resetAll() {
+    stopAllAudio();
+    songs.forEach(s => { placements[s.id] = "POOL"; });
+    renderBoard();
+  }
+
+  async function saveAsImage() {
+    const box = document.getElementById("capture-box");
+    const canvas = await html2canvas(box, {
+      useCORS: true,
+      backgroundColor: activeGroup.workspaceBg,
+      scale: 2
+    });
+    const link = document.createElement("a");
+    link.download = `${activeGroup.id}-jpop-tierlist.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  document.getElementById("search-input").addEventListener("input", renderBoard);
+
+  renderGroupCards();
+  enableDragDropZones();
+</script>
+</body>
+</html>
